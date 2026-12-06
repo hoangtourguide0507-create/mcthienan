@@ -29,6 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link id="dynfont-Cormorant-Garamond" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
     
 
     <!-- AOS Animation Library CDN -->
@@ -46,7 +47,7 @@
            desktop size can never overflow a narrow phone screen.
            ========================================================== */
         :root{
-            --ff-heading: 'Manrope', sans-serif;
+            --ff-heading: 'Cormorant Garamond', 'Times New Roman', serif;
             --ff-body: 'Manrope', sans-serif;
             --fs-hero-title: 128px;
             --fs-hero-script: 42px;
@@ -1064,6 +1065,62 @@
         .photo-first [data-view-more],
         .photo-first .cat-collage-legacy,
         .photo-first .cat-toggle-icon{ display:none !important; }
+
+        /* ===================== LUXE LAYER (editorial couture) ===================== */
+        :root{ --lux-ease:cubic-bezier(.2,.75,.15,1); }
+        .ty-hero-title, .ty-section-title, .ty-cat-name{ font-weight:300 !important; letter-spacing:-0.01em; }
+        .ty-hero-script{ font-style:italic; font-weight:400 !important; color:rgba(255,255,255,.92) !important; text-shadow:0 2px 18px rgba(36,28,30,.25); }
+        .ty-hero-title .text-gradient-pearl{ font-style:italic; font-weight:400; letter-spacing:0.02em; }
+        /* slow Ken Burns on the hero photo (container, so parallax on the <img> keeps working) */
+        #heroBgLayer{ animation:luxKenBurns 18s ease-out both; transform-origin:60% 40%; }
+        @keyframes luxKenBurns{ from{ transform:scale(1.12); } to{ transform:scale(1); } }
+        /* fine film grain over the hero for a printed-magazine feel */
+        #hero::after{ content:''; position:absolute; inset:-50%; z-index:1; pointer-events:none; opacity:.07; mix-blend-mode:overlay;
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            animation:luxGrain 1.2s steps(6) infinite; }
+        @keyframes luxGrain{ 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+        /* scroll cue */
+        .lux-scroll-cue{ position:absolute; left:50%; bottom:22px; z-index:10; transform:translateX(-50%); display:flex; flex-direction:column;
+            align-items:center; gap:10px; color:rgba(255,255,255,.75); font-size:9px; letter-spacing:.4em; text-transform:uppercase; }
+        .lux-scroll-cue i{ display:block; width:1px; height:46px; background:linear-gradient(rgba(255,255,255,.9),transparent); transform-origin:top;
+            animation:luxCue 2.2s var(--lux-ease) infinite; }
+        @keyframes luxCue{ 0%{ transform:scaleY(0); opacity:1; } 60%{ transform:scaleY(1); opacity:1; } 100%{ transform:scaleY(1); opacity:0; } }
+        /* chapter: huge ghost numeral behind the title */
+        .photo-first #expertiseList{ counter-reset:luxchap; }
+        .photo-first .cat-chapter{ position:relative; counter-increment:luxchap; }
+        .photo-first .cat-chapter::before{ content:counter(luxchap, decimal-leading-zero); position:absolute; right:-6px; top:-46px; z-index:0; pointer-events:none;
+            font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:300; font-size:150px; line-height:1;
+            color:transparent; -webkit-text-stroke:1px rgba(195,131,155,.28); }
+        @media (min-width:1024px){ .photo-first .cat-chapter::before{ font-size:260px; top:-90px; right:0; } }
+        .photo-first .cat-chapter > *{ position:relative; z-index:1; }
+        /* gallery tiles: curtain reveal on scroll, staggered */
+        /* (curtain sits on the <img>, not the tile, so IntersectionObserver still sees the tile) */
+        .cat-gallery-item img{ clip-path:inset(100% 0 0 0); transform:scale(1.18); }
+        .cat-gallery-item.lux-in img{ clip-path:inset(0 0 0 0); transform:scale(1);
+            transition:opacity .9s ease, clip-path 1.15s var(--lux-ease), transform 1.6s var(--lux-ease); transition-delay:var(--d,0s); }
+        @media (hover:hover){ .cat-gallery-item.lux-in:hover img{ transform:scale(1.035); transition-delay:0s; } }
+        /* chapter header lines rise in */
+        .lux-rise{ opacity:0; transform:translateY(28px); transition:opacity 1s var(--lux-ease), transform 1.1s var(--lux-ease); }
+        .lux-rise.lux-in{ opacity:1; transform:none; }
+        .photo-first .cat-badge-num::after{ width:0; transition:width 1.2s var(--lux-ease) .25s; }
+        .photo-first .lux-in .cat-badge-num::after, .photo-first .cat-badge-num.lux-in::after{ width:56px; }
+        /* desktop cursor: soft ring that becomes "Xem" over photos */
+        .lux-cursor{ position:fixed; left:0; top:0; z-index:90; pointer-events:none; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%;
+            border:1px solid rgba(195,131,155,.7); transition:width .45s var(--lux-ease), height .45s var(--lux-ease), margin .45s var(--lux-ease), background .45s, border-color .45s;
+            display:flex; align-items:center; justify-content:center; font-size:0; letter-spacing:.25em; text-transform:uppercase; color:#fff; opacity:0; }
+        .lux-cursor.on{ opacity:1; }
+        .lux-cursor.view{ width:84px; height:84px; margin:-42px 0 0 -42px; background:rgba(36,28,30,.55); border-color:transparent;
+            font-size:10px; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
+        @media (hover:none), (max-width:1023px){ .lux-cursor{ display:none; } }
+        /* lightbox: crossfade + gentle zoom between photos */
+        #galleryLightboxImg{ transition:opacity .45s ease, transform .7s var(--lux-ease); }
+        #galleryLightboxImg.lux-swap{ opacity:0; transform:scale(.97); }
+        #galleryLightbox{ backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+        /* section titles: thin hairline under the eyebrow label */
+        @media (prefers-reduced-motion: reduce){
+            #heroBgLayer, #hero::after, .lux-scroll-cue i{ animation:none !important; }
+            .cat-gallery-item img, .lux-rise{ clip-path:none !important; transform:none !important; opacity:1 !important; transition:none !important; }
+        }
     </style>
     <!-- Tailwind đã biên dịch sẵn (thay cho cdn.tailwindcss.com) — build lại: xem tailwind/README.md.
          Đặt sau <style> để thứ tự ưu tiên giống bản CDN cũ (CDN chèn CSS vào cuối <head>). -->
@@ -1179,6 +1236,7 @@
                 </a>
             </div>
         </div>
+        <a href="#about" class="lux-scroll-cue i18n" aria-label="Cuộn xuống"><span class="vi">Cuộn</span><span class="en">Scroll</span><i></i></a>
     </section>
 
 
@@ -3266,6 +3324,38 @@
         }
 
 
+
+        // ---- LUXE LAYER: scroll reveals, ghost chapter numerals, "Xem" cursor ----
+        const luxReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const luxIO = ('IntersectionObserver' in window) ? new IntersectionObserver(entries=>{
+            entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('lux-in'); luxIO.unobserve(e.target); } });
+        }, {rootMargin:'0px 0px -8% 0px', threshold:0.08}) : null;
+        function luxObserve(el){ if(!luxIO || luxReduced){ el.classList.add('lux-in'); return; } luxIO.observe(el); }
+        function luxDecorateChapters(){
+            document.querySelectorAll('#expertiseList [data-cat]').forEach(panel=>{
+                panel.querySelectorAll(':scope > button, :scope > div[x-show] > p').forEach((el,i)=>{
+                    if(el.classList.contains('lux-rise')) return;
+                    el.classList.add('lux-rise'); el.style.transitionDelay = (i*0.12)+'s'; luxObserve(el);
+                });
+                const cols = window.innerWidth >= 1024 ? 4 : (window.innerWidth >= 640 ? 3 : 2);
+                panel.querySelectorAll('.cat-gallery-item').forEach((it,i)=>{
+                    it.style.setProperty('--d', ((i % cols) * 0.09) + 's');
+                    luxObserve(it);
+                });
+            });
+        }
+        (function luxCursor(){
+            if(luxReduced || !window.matchMedia('(hover:hover) and (min-width:1024px)').matches) return;
+            const c = document.createElement('div');
+            c.className = 'lux-cursor';
+            c.innerHTML = '<span class="i18n"><span class="vi">Xem</span><span class="en">View</span></span>';
+            document.body.appendChild(c);
+            let x=0,y=0,cx=0,cy=0;
+            window.addEventListener('mousemove', e=>{ x=e.clientX; y=e.clientY; c.classList.add('on');
+                c.classList.toggle('view', !!(e.target.closest && e.target.closest('.cat-gallery-item, [data-key^="about_portrait"]'))); }, {passive:true});
+            document.addEventListener('mouseleave', ()=> c.classList.remove('on'));
+            (function loop(){ cx += (x-cx)*0.2; cy += (y-cy)*0.2; c.style.transform = 'translate3d('+cx+'px,'+cy+'px,0)'; requestAnimationFrame(loop); })();
+        })();
         // ---- PHOTO-FIRST: render every category photo inline as a lazy masonry grid ----
         function galleryThumb(src){
             // Drive images: ask for a smaller rendition for the grid; the lightbox keeps the full size
@@ -3312,6 +3402,7 @@
                 }
                 count.textContent = list.length ? (list.length < 10 ? '0' : '') + list.length + ' khoảnh khắc · moments' : '';
             });
+            luxDecorateChapters();
             // chip bar: one chip per category, in current display order
             const chips = document.getElementById('catChips');
             if(chips){
@@ -3352,7 +3443,14 @@
 
         function showGalleryImage(){
             if(!galleryList[galleryIndex]) return;
-            galleryLightboxImg.src = galleryList[galleryIndex];
+            const nextSrc = galleryList[galleryIndex];
+            if(galleryLightboxImg.getAttribute('src') && galleryLightboxImg.getAttribute('src') !== nextSrc){
+                galleryLightboxImg.classList.add('lux-swap');
+                setTimeout(()=>{ galleryLightboxImg.src = nextSrc; }, 220);
+                galleryLightboxImg.onload = ()=> galleryLightboxImg.classList.remove('lux-swap');
+            } else {
+                galleryLightboxImg.src = nextSrc;
+            }
             const label = (galleryIndex+1) + ' / ' + galleryList.length;
             galleryLightboxCounter.textContent = label;
             if(galleryLightboxCounterM) galleryLightboxCounterM.textContent = label;

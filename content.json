@@ -9,7 +9,7 @@
     6,
     7
   ],
-  "ff_heading": "Manrope, sans-serif",
+  "ff_heading": "Cormorant Garamond, serif",
   "ff_body": "Manrope, sans-serif",
   "fs_hero_title": 128,
   "fs_hero_script": 42,
@@ -40,7 +40,7 @@
     "vi": "Nghệ Thuật Kết Nối & Dẫn Dắt Cảm Xúc",
     "en": "The Art of Connecting & Elevating Emotions"
   },
-  "show_hero_badge": "1",
+  "show_hero_badge": "0",
   "show_hero_script": "1",
   "show_hero_title": "1",
   "show_hero_sub": "1",
