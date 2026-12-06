@@ -1,0 +1,296 @@
+{
+  "cat_order": [
+    8,
+    4,
+    3,
+    5,
+    1,
+    2,
+    6,
+    7
+  ],
+  "ff_heading": "Manrope, sans-serif",
+  "ff_body": "Manrope, sans-serif",
+  "fs_hero_title": 128,
+  "fs_hero_script": 42,
+  "fs_section_title": 60,
+  "fs_cat_name": 30,
+  "fs_body": 16,
+  "nav_about": {
+    "vi": "Về Thiên Ân",
+    "en": "About"
+  },
+  "nav_expertise": {
+    "vi": "Hình Ảnh Sự Kiện",
+    "en": "Event Gallery"
+  },
+  "nav_video": {
+    "vi": "Clip Dẫn",
+    "en": "Hosting Clips"
+  },
+  "nav_partners": {
+    "vi": "Đối Tác",
+    "en": "Partners"
+  },
+  "hero_badge": {
+    "vi": "✨ Haute Couture Event & Ceremonial Host",
+    "en": "✨ Haute Couture Event & Ceremonial Host"
+  },
+  "hero_script": {
+    "vi": "Nghệ Thuật Kết Nối & Dẫn Dắt Cảm Xúc",
+    "en": "The Art of Connecting & Elevating Emotions"
+  },
+  "show_hero_badge": "1",
+  "show_hero_script": "1",
+  "show_hero_title": "1",
+  "show_hero_sub": "1",
+  "hero_title": {
+    "vi": "MC Song Ngữ <br><span class=\"text-gradient-pearl\">THIÊN ÂN</span>",
+    "en": "Bilingual Host <br><span class=\"text-gradient-pearl\">THIÊN ÂN</span>"
+  },
+  "hero_sub": {
+    "vi": "Đồng hành cùng các sự kiện doanh nghiệp, hội nghị cao cấp và những đại tiệc đáng nhớ, Thiên Ân kiến tạo trải nghiệm sự kiện bằng phong thái thanh lịch, tư duy ngôn ngữ tinh tế và sự chuẩn mực trong từng khoảnh khắc.",
+    "en": "Partnering with corporate events, premium conferences, and memorable galas, Thien An elevates every event experience through an elegant presence, refined articulation, and flawless professionalism."
+  },
+  "about_title": {
+    "vi": "Sự Tinh Tế Nằm Trong Từng Khoảnh Khắc Ngôn Từ",
+    "en": "Elegance Lives in Every Spoken Moment"
+  },
+  "about_body": {
+    "vi": "Không chỉ dừng lại ở vai trò một người dẫn chương trình song ngữ, MC Thiên Ân đại diện cho chuẩn mực thanh lịch mới: Sang trọng nhưng gần gũi, bản lĩnh ứng biến linh hoạt trước dàn khách mời quốc tế và thấu hiểu tinh thần Haute Couture của các nhãn hàng hàng đầu.",
+    "en": "More than a bilingual host, MC Thiên Ân represents a new standard of elegance: sophisticated yet approachable, confidently adaptive in front of international guests, and deeply attuned to the haute couture spirit of leading brands."
+  },
+  "hero_bg_photo": "assets/photos/hero-bg-photo.jpg",
+  "about_portrait": "assets/photos/about-portrait.webp",
+  "featured_video_id": "1RB_eeWlKHnTqp-cHk8yKkyaKXiq_lxeQ",
+  "drive_folder_url": "https://drive.google.com/file/d/1RB_eeWlKHnTqp-cHk8yKkyaKXiq_lxeQ/view?usp=sharing",
+  "featured_video_title": {
+    "vi": "MC Thiên Ân - Clip Dẫn Song Ngữ",
+    "en": "MC Thiên Ân - Bilingual Event Host Highlights"
+  },
+  "featured_video_desc": {
+    "vi": "Một số những khoảnh khắc dẫn dắt nổi bật.",
+    "en": "A compilation of standout hosting moments."
+  },
+  "vault_video_1_id": "1AtKj91y4R7xwlo0Ln3H0Io2xCTF5rKxL",
+  "vault_video_1_url": "https://drive.google.com/file/d/1AtKj91y4R7xwlo0Ln3H0Io2xCTF5rKxL/view?usp=drive_link",
+  "vault_video_1_tag": {
+    "vi": "Họp Báo",
+    "en": "Press Conference"
+  },
+  "vault_video_1_title": {
+    "vi": "Họp Báo",
+    "en": "Press Conference"
+  },
+  "vault_video_1_desc": {
+    "vi": "",
+    "en": ""
+  },
+  "vault_video_2_id": "19B2r0VufvgpVIX0o-jk2BqmsyVWT5KzZ",
+  "vault_video_2_url": "https://drive.google.com/file/d/19B2r0VufvgpVIX0o-jk2BqmsyVWT5KzZ/view?usp=sharing",
+  "vault_video_2_tag": {
+    "vi": "Sự Kiện Riêng Tư",
+    "en": "Private Event"
+  },
+  "vault_video_2_title": {
+    "vi": "Sự Kiện Riêng Tư Song Ngữ",
+    "en": "Bilingual Private Event"
+  },
+  "vault_video_2_desc": {
+    "vi": "",
+    "en": ""
+  },
+  "vault_video_3_id": "1tXU4zR0-ecBpJt8L2tc75S0OY43-xauB",
+  "vault_video_3_url": "https://drive.google.com/file/d/1tXU4zR0-ecBpJt8L2tc75S0OY43-xauB/view?usp=sharing",
+  "vault_video_3_tag": {
+    "vi": "Sự Kiện Ra Mắt Song Ngữ",
+    "en": "Bilingual Lauching Event"
+  },
+  "vault_video_3_title": {
+    "vi": "Sự Kiện Ra Mắt Song Ngữ",
+    "en": "Bilingual Lauching Event"
+  },
+  "vault_video_3_desc": {
+    "vi": "",
+    "en": ""
+  },
+  "phone": "090 000 0000",
+  "email": "booking@thienan-mc.com",
+  "instagram_url": "https://instagram.com/",
+  "instagram_label": "@thienan.mc",
+  "cat1_name": {
+    "vi": "Thời Trang &amp; Phong Cách Sống",
+    "en": "Fashion &amp; Lifestyle Events"
+  },
+  "cat1_desc": {
+    "vi": "Cảm quan nghệ thuật sắc bén, nhịp dẫn nhịp nhàng đồng điệu cùng tinh thần thẩm mỹ và ngôn ngữ thiết kế.",
+    "en": "Sharp aesthetic instinct and rhythmic pacing, perfectly in sync with high fashion and design philosophies."
+  },
+  "cat1_img1": "assets/photos/cat1-img1.jpg",
+  "cat1_img2": "assets/photos/cat1-img2.webp",
+  "cat1_img3": "assets/photos/cat1-img3.webp",
+  "cat1_img4": "assets/photos/cat1-img4.jpg",
+  "cat1_extra_1": "assets/photos/cat1-extra-1.webp",
+  "cat1_extra_2": "assets/photos/cat1-extra-2.jpg",
+  "cat1_extra_3": "assets/photos/cat1-extra-3.webp",
+  "cat1_extra_4": "assets/photos/cat1-extra-4.webp",
+  "cat1_extra_5": "assets/photos/cat1-extra-5.jpg",
+  "cat1_extra_6": "assets/photos/cat1-extra-6.jpg",
+  "cat1_extra_7": "assets/photos/cat1-extra-7.webp",
+  "cat1_extra_8": "assets/photos/cat1-extra-8.jpg",
+  "cat2_name": {
+    "vi": "Thương Mại &amp; Ra Mắt Thương Hiệu",
+    "en": "Commercial &amp; Brand Launch Events"
+  },
+  "cat2_desc": {
+    "vi": "Ngôn ngữ giàu tính kết nối, dẫn dắt cảm xúc tự nhiên để tôn vinh câu chuyện thương hiệu và dấu ấn sản phẩm mới.",
+    "en": "Engaging storytelling and refined energy, highlighting brand narratives and bringing new products into the spotlight."
+  },
+  "cat2_img1": "assets/photos/cat2-img1.webp",
+  "cat2_img2": "assets/photos/cat2-img2.webp",
+  "cat2_img3": "assets/photos/cat2-img3.jpg",
+  "cat2_img4": "assets/photos/cat2-img4.webp",
+  "cat2_extra_1": "assets/photos/cat2-extra-1.jpg",
+  "cat2_extra_2": "assets/photos/cat2-extra-2.webp",
+  "cat2_extra_3": "assets/photos/cat2-extra-3.webp",
+  "cat2_extra_4": "assets/photos/cat2-extra-4.webp",
+  "cat2_extra_5": "assets/photos/cat2-extra-5.webp",
+  "cat2_extra_6": "assets/photos/cat2-extra-6.webp",
+  "cat2_extra_7": "assets/photos/cat2-extra-7.webp",
+  "cat2_extra_8": "assets/photos/cat2-extra-8.webp",
+  "cat3_name": {
+    "vi": "Hội Nghị &amp; Đại Hội Doanh Nghiệp",
+    "en": "Corporate Conferences &amp; Summits"
+  },
+  "cat3_desc": {
+    "vi": "Phong thái chuẩn mực, khả năng điều phối nhịp nhàng và làm chủ thông tin giúp tối ưu hóa giá trị của mọi phiên thảo luận.",
+    "en": "Professional poise and precise moderation, ensuring a seamless flow and impactful discussions for corporate leaders."
+  },
+  "cat3_img1": "assets/photos/cat3-img1.webp",
+  "cat3_img2": "assets/photos/cat3-img2.webp",
+  "cat3_img3": "assets/photos/cat3-img3.webp",
+  "cat3_extra_1": "assets/photos/cat3-extra-1.jpg",
+  "cat3_extra_2": "assets/photos/cat3-extra-2.webp",
+  "cat3_extra_3": "assets/photos/cat3-extra-3.jpg",
+  "cat3_extra_4": "assets/photos/cat3-extra-4.jpg",
+  "cat3_extra_5": "assets/photos/cat3-extra-5.jpg",
+  "cat3_extra_6": "assets/photos/cat3-extra-6.webp",
+  "cat3_extra_7": "assets/photos/cat3-extra-7.webp",
+  "cat3_extra_8": "assets/photos/cat3-extra-8.webp",
+  "cat4_name": {
+    "vi": "Sự Kiện Giải Trí &amp; Khách Mời Quốc Tế",
+    "en": "International & Celebrity Events"
+  },
+  "cat4_desc": {
+    "vi": "Thần thái tự tin, khả năng giữ nhịp năng lượng xuất sắc và tư duy ứng biến nhạy bén, tạo sự kết nối mượt mà giữa ngôi sao quốc tế, phiên dịch và khán giả.",
+    "en": "Dynamic stage presence and sharp adaptive instincts, seamlessly bridging international stars, interpreters, and the audience with effortless energy."
+  },
+  "cat4_img1": "assets/photos/cat4-img1.webp",
+  "cat4_img2": "assets/photos/cat4-img2.webp",
+  "cat4_img3": "assets/photos/cat4-img3.webp",
+  "cat4_extra_1": "assets/photos/cat4-extra-1.jpg",
+  "cat4_extra_2": "assets/photos/cat4-extra-2.webp",
+  "cat4_extra_3": "assets/photos/cat4-extra-3.webp",
+  "cat4_extra_4": "assets/photos/cat4-extra-4.webp",
+  "cat4_extra_5": "assets/photos/cat4-extra-5.jpg",
+  "cat4_extra_6": "assets/photos/cat4-extra-6.webp",
+  "cat4_extra_7": "assets/photos/cat4-extra-7.jpg",
+  "cat4_extra_8": "assets/photos/cat4-extra-8.jpg",
+  "cat5_name": {
+    "vi": "Dự Án Kiến Trúc &amp; Bất Động Sản ",
+    "en": "Real Estate Industry Events"
+  },
+  "cat5_desc": {
+    "vi": "Khai phá giá trị độc bản của các dự án bất động sản phân khúc Hạng sang / Branded Residences.",
+    "en": "Unveiling the unique value of luxury-segment real estate projects and branded residences."
+  },
+  "cat5_img1": "assets/photos/cat5-img1.webp",
+  "cat5_img2": "assets/photos/cat5-img2.webp",
+  "cat5_img3": "assets/photos/cat5-img3.webp",
+  "cat5_extra_1": "assets/photos/cat5-extra-1.webp",
+  "cat5_extra_2": "assets/photos/cat5-extra-2.webp",
+  "cat5_extra_3": "assets/photos/cat5-extra-3.webp",
+  "cat5_extra_4": "assets/photos/cat5-extra-4.webp",
+  "cat5_extra_5": "assets/photos/cat5-extra-5.webp",
+  "cat5_extra_6": "assets/photos/cat5-extra-6.webp",
+  "cat5_extra_7": "assets/photos/cat5-extra-7.webp",
+  "cat5_extra_8": "assets/photos/cat5-extra-8.webp",
+  "cat6_name": {
+    "vi": "Tiệc Độc Bản &amp; Riêng Tư",
+    "en": "Private Celebrations"
+  },
+  "cat6_desc": {
+    "vi": "Khuấy động không gian thảm đỏ sôi động, giữ nhịp tương tác kết nối đoàn làm phim và báo chí.",
+    "en": "Energizing the red carpet atmosphere, keeping the interaction flowing between the film crew and press."
+  },
+  "cat6_img1": "assets/photos/cat6-img1.webp",
+  "cat6_img2": "assets/photos/cat6-img2.webp",
+  "cat6_img3": "assets/photos/cat6-img3.webp",
+  "cat6_img4": "assets/photos/cat6-img4.webp",
+  "cat6_extra_1": "assets/photos/cat6-extra-1.webp",
+  "cat6_extra_2": "assets/photos/cat6-extra-2.webp",
+  "cat6_extra_3": "assets/photos/cat6-extra-3.webp",
+  "cat6_extra_4": "assets/photos/cat6-extra-4.webp",
+  "cat6_extra_5": "assets/photos/cat6-extra-5.webp",
+  "cat6_extra_6": "assets/photos/cat6-extra-6.webp",
+  "cat6_extra_7": "assets/photos/cat6-extra-7.webp",
+  "cat6_extra_8": "assets/photos/cat6-extra-8.webp",
+  "cat7_name": {
+    "vi": "Gala &amp; Lễ Trao Giải",
+    "en": "Gala &amp; Award Ceremonies"
+  },
+  "cat7_desc": {
+    "vi": "Khả năng làm chủ sân khấu lớn, giữ nhịp năng lượng hoàn hảo và tôn vinh những khoảnh khắc thăng hoa của buổi tiệc.",
+    "en": "Mastering grand stages with vibrant energy, celebrating excellence and memorable moments of triumph."
+  },
+  "cat7_img1": "assets/photos/cat7-img1.webp",
+  "cat7_img2": "assets/photos/cat7-img2.webp",
+  "cat7_img3": "assets/photos/cat7-img3.webp",
+  "cat7_img4": "assets/photos/cat7-img4.webp",
+  "cat7_img5": "assets/photos/cat7-img5.jpg",
+  "cat7_extra_1": "assets/photos/cat7-extra-1.webp",
+  "cat7_extra_2": "assets/photos/cat7-extra-2.webp",
+  "cat7_extra_3": "assets/photos/cat7-extra-3.webp",
+  "cat7_extra_4": "assets/photos/cat7-extra-4.webp",
+  "cat7_extra_5": "assets/photos/cat7-extra-5.webp",
+  "cat7_extra_6": "assets/photos/cat7-extra-6.webp",
+  "cat7_extra_7": "assets/photos/cat7-extra-7.webp",
+  "cat7_extra_8": "assets/photos/cat7-extra-8.webp",
+  "cat8_name": {
+    "vi": "Sự Kiện Quốc Gia &amp; Văn Hoá",
+    "en": "National &amp; Cultural Events"
+  },
+  "cat8_desc": {
+    "vi": "Bản lĩnh làm chủ các nghi lễ trọng thể bằng ngôn ngữ chuẩn mực, thần thái trang nghiêm và sự am hiểu sâu sắc về văn hóa.",
+    "en": "Commanding formal protocols with articulate delivery, stately presence, and a deep respect for cultural heritage."
+  },
+  "cat8_img1": "assets/photos/cat8-img1.webp",
+  "cat8_img2": "assets/photos/cat8-img2.webp",
+  "cat8_img3": "assets/photos/cat8-img3.webp",
+  "cat8_img4": "assets/photos/cat8-img4.jpg",
+  "cat8_extra_1": "assets/photos/cat8-extra-1.webp",
+  "cat8_extra_2": "assets/photos/cat8-extra-2.webp",
+  "cat8_extra_3": "assets/photos/cat8-extra-3.webp",
+  "cat8_extra_4": "assets/photos/cat8-extra-4.webp",
+  "cat8_extra_5": "assets/photos/cat8-extra-5.webp",
+  "cat8_extra_6": "assets/photos/cat8-extra-6.webp",
+  "cat8_extra_7": "assets/photos/cat8-extra-7.webp",
+  "cat8_extra_8": "assets/photos/cat8-extra-8.webp",
+  "brands_kicker": {
+    "vi": "Hợp Tác",
+    "en": "Collaborations"
+  },
+  "arc_wheel_img_1": "assets/photos/arc-wheel-img-1.jpg",
+  "arc_wheel_img_2": "assets/photos/arc-wheel-img-2.webp",
+  "arc_wheel_img_3": "assets/photos/arc-wheel-img-3.webp",
+  "arc_wheel_img_4": "assets/photos/arc-wheel-img-4.webp",
+  "arc_wheel_img_5": "assets/photos/arc-wheel-img-5.jpg",
+  "arc_wheel_img_6": "assets/photos/arc-wheel-img-6.jpg",
+  "arc_wheel_img_7": "assets/photos/arc-wheel-img-7.jpg",
+  "arc_wheel_img_8": "assets/photos/arc-wheel-img-8.jpg",
+  "brands_title": {
+    "vi": "Đối Tác & Thương Hiệu Đã Hợp Tác",
+    "en": "Brands & Partners"
+  },
+  "drive_script_url": "https://script.google.com/macros/s/AKfycbwVwR6aaC-EmpkogVgdwoDvSOe_5FfA1_5RMda2nkHvh212CIgIKMF93P9l-7JCSAP-Gg/exec"
+}
