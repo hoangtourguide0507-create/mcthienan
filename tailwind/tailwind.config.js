@@ -20,7 +20,7 @@ module.exports = {
         }
       },
       fontFamily: {
-        heading: ['Manrope', 'sans-serif'],
+        heading: ['"Cormorant Garamond"', '"Times New Roman"', 'serif'],
         body: ['Manrope', 'sans-serif'],
         script: ['Manrope', 'sans-serif']
       }

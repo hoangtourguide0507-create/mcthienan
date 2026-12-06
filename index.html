@@ -1121,6 +1121,28 @@
             #heroBgLayer, #hero::after, .lux-scroll-cue i{ animation:none !important; }
             .cat-gallery-item img, .lux-rise{ clip-path:none !important; transform:none !important; opacity:1 !important; transition:none !important; }
         }
+
+        /* ---- luxe: about, stats, video tabs, frames ---- */
+        .img-placeholder.has-img{ border:0 !important; }
+        #about [data-key="about_portrait"]{ border-radius:2px !important; overflow:visible !important; box-shadow:none !important; }
+        #about [data-key="about_portrait"] img{ border-radius:2px; }
+        #about [data-key="about_portrait"]::after{ content:''; position:absolute; inset:18px -18px -18px 18px; z-index:-1;
+            border:1px solid rgba(195,131,155,.45); pointer-events:none; }
+        #about .lg\:col-span-5{ isolation:isolate; }
+        #stats-section{ gap:0 !important; border-top:1px solid #F0DEE5; }
+        #stats-section .stat-card{ background:none !important; border:0 !important; border-radius:0 !important; box-shadow:none !important;
+            padding:22px 8px 0 !important; text-align:left; }
+        #stats-section .stat-card + .stat-card{ border-left:1px solid #F0DEE5 !important; padding-left:18px !important; }
+        #stats-section .stat-card::before, #stats-section .stat-card::after{ display:none !important; }
+        #stats-section .font-heading{ font-weight:300 !important; font-style:italic; letter-spacing:-0.02em; }
+        .vault-filter-btn{ border:0 !important; border-radius:0 !important; background:none !important; box-shadow:none !important;
+            padding:6px 2px 10px !important; margin:0 10px; font-size:10.5px !important; letter-spacing:.2em; text-transform:uppercase;
+            color:#93818A !important; position:relative; }
+        .vault-filter-btn::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:1px; background:#C3839B;
+            transform:scaleX(0); transition:transform .4s var(--lux-ease); }
+        .vault-filter-btn.active, .vault-filter-btn:hover{ color:#241C1E !important; }
+        .vault-filter-btn.active::after{ transform:scaleX(1); }
+        footer .font-heading{ font-weight:300; font-size:2.1rem; }
     </style>
     <!-- Tailwind đã biên dịch sẵn (thay cho cdn.tailwindcss.com) — build lại: xem tailwind/README.md.
          Đặt sau <style> để thứ tự ưu tiên giống bản CDN cũ (CDN chèn CSS vào cuối <head>). -->
@@ -1764,12 +1786,12 @@
 
             <!-- Category Filter Pills Bar -->
             <div class="flex items-center justify-center gap-1.5 sm:gap-2.5 overflow-x-auto no-scrollbar pb-3 mb-8" id="vaultFilterGroup">
-                <button type="button" class="vault-filter-btn active" data-filter="all">✦ Tất Cả (18)</button>
-                <button type="button" class="vault-filter-btn" data-filter="Song Ngữ & Quốc Tế">🌐 Song Ngữ (5)</button>
-                <button type="button" class="vault-filter-btn" data-filter="Họp Báo & Ra Mắt">🎤 Họp Báo (3)</button>
-                <button type="button" class="vault-filter-btn" data-filter="Bất Động Sản">🏢 Bất Động Sản (3)</button>
-                <button type="button" class="vault-filter-btn" data-filter="Talkshow & Truyền Hình">🎙️ Talkshow (3)</button>
-                <button type="button" class="vault-filter-btn" data-filter="Gala & Sự Kiện Lớn">✨ Gala (4)</button>
+                <button type="button" class="vault-filter-btn active" data-filter="all">Tất Cả (18)</button>
+                <button type="button" class="vault-filter-btn" data-filter="Song Ngữ & Quốc Tế">Song Ngữ (5)</button>
+                <button type="button" class="vault-filter-btn" data-filter="Họp Báo & Ra Mắt">Họp Báo (3)</button>
+                <button type="button" class="vault-filter-btn" data-filter="Bất Động Sản">Bất Động Sản (3)</button>
+                <button type="button" class="vault-filter-btn" data-filter="Talkshow & Truyền Hình">Talkshow (3)</button>
+                <button type="button" class="vault-filter-btn" data-filter="Gala & Sự Kiện Lớn">Gala (4)</button>
             </div>
 
             <!-- EMBEDDED CINEMA LOUNGE THEATER (Main Screen + Interactive Playlist) -->
