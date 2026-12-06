@@ -29,6 +29,8 @@
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://drive.google.com">
+    <link rel="preconnect" href="https://www.youtube-nocookie.com">
+    <link rel="preconnect" href="https://i.ytimg.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
@@ -2614,7 +2616,7 @@
                 clearTimeout(cinemaSpinnerTimer);
                 if(spinner) spinner.classList.add('hide');
             };
-            frame.src = 'https://drive.google.com/file/d/' + item.id + '/preview';
+            frame.src = videoEmbed(item, true);
 
             renderCinemaPlaylist();
         }
@@ -2640,7 +2642,7 @@
                 const isCurrent = (currentCinemaList[currentCinemaIndex] && currentCinemaList[currentCinemaIndex].id === v.id);
                 const title = getVal(v.title);
                 const tag = getVal(v.tag);
-                const thumb = 'https://drive.google.com/thumbnail?id=' + v.id + '&sz=w360';
+                const thumb = videoThumb(v, 360);
                 return '<div class="cinema-item' + (isCurrent ? ' active' : '') + '" onclick="openCinemaModal(\'' + v.id + '\')">' +
                     '<div class="cinema-item-thumb">' +
                         '<img src="' + thumb + '" alt="" loading="lazy">' +
@@ -2957,9 +2959,37 @@
             }
         };
 
+        // ---- YouTube support: a video plays from YouTube when it has a YouTube link, else from Drive ----
+        // Where the link can come from (first match wins):
+        //   1. content.json "youtube_links": { "<Drive file id>": "https://youtu.be/..." }
+        //   2. the Drive video file's description containing a YouTube link
+        //   3. a `yt` field on a DEFAULT_DRIVE_VIDEOS entry
+        function ytIdFrom(text){
+            const m = String(text || '').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
+            return m ? m[1] : '';
+        }
+        function stripYtLink(t){ return String(t || '').replace(/https?:\/\/\S*(?:youtu\.be|youtube\.com)\S*/g, '').trim(); }
+        function withYouTube(list){
+            const map = window.__ytMap || {};
+            return (list || []).map(v=>{
+                const descTxt = (v.desc && typeof v.desc === 'object') ? (v.desc.vi || v.desc.en || '') : (v.desc || '');
+                const yt = v.yt || ytIdFrom(map[v.id]) || ytIdFrom(descTxt);
+                if(!yt) return v;
+                const out = Object.assign({}, v, {yt});
+                if(v.desc && typeof v.desc === 'object') out.desc = {vi: stripYtLink(v.desc.vi), en: stripYtLink(v.desc.en)};
+                else if(typeof v.desc === 'string') out.desc = stripYtLink(v.desc);
+                return out;
+            });
+        }
+        function videoThumb(v, w){ return v.yt ? 'https://i.ytimg.com/vi/' + v.yt + '/' + (w > 400 ? 'hqdefault' : 'mqdefault') + '.jpg'
+                                           : 'https://drive.google.com/thumbnail?id=' + v.id + '&sz=w' + w; }
+        function videoEmbed(v, autoplay){ return v.yt
+            ? 'https://www.youtube-nocookie.com/embed/' + v.yt + '?rel=0&modestbranding=1&playsinline=1' + (autoplay ? '&autoplay=1' : '')
+            : 'https://drive.google.com/file/d/' + v.id + '/preview' + (autoplay ? '?autoplay=1' : ''); }
+
         // A brand-new <iframe> per video: reusing one and changing its src is what left
         // some phones (iOS Safari) stuck on the old clip when another video was tapped.
-        function mountLoungeFrame(id, holder, spinnerEl){
+        function mountLoungeFrame(item, holder, spinnerEl){
             const old = document.getElementById('loungeFrame');
             if(old) old.remove();
             const f = document.createElement('iframe');
@@ -2974,7 +3004,7 @@
                 const t = setTimeout(()=> spinnerEl.classList.add('hide'), 2500);
                 f.onload = ()=>{ clearTimeout(t); spinnerEl.classList.add('hide'); };
             }
-            f.src = 'https://drive.google.com/file/d/' + id + '/preview?autoplay=1';
+            f.src = videoEmbed(item, true);
             holder.appendChild(f);
             const poster = document.getElementById('loungePoster');
             if(poster) poster.classList.add('is-hidden');
@@ -2985,7 +3015,7 @@
         })();
 
         function renderCinemaLounge(list, filterTag){
-            const sourceList = (Array.isArray(list) && list.length) ? list : (window.__lastDriveVideos || DEFAULT_DRIVE_VIDEOS);
+            const sourceList = withYouTube((Array.isArray(list) && list.length) ? list : (window.__lastDriveVideos || DEFAULT_DRIVE_VIDEOS));
             window.__lastDriveVideos = sourceList;
 
             if(filterTag !== undefined) activeLoungeFilter = filterTag;
@@ -3047,7 +3077,7 @@
                 ambient.decoding = 'async';
                 holder.insertBefore(ambient, holder.firstChild);
             }
-            ambient.src = 'https://drive.google.com/thumbnail?id=' + item.id + '&sz=w600';
+            ambient.src = videoThumb(item, 600);
 
             // Xóa triệt để mọi facade cũ nếu còn sót để không bao giờ bị bấm 2 lần
             holder.querySelectorAll('.video-facade').forEach(f => f.remove());
@@ -3063,11 +3093,12 @@
             const poster = document.getElementById('loungePoster');
             if(poster){
                 const pimg = poster.querySelector('img');
-                const psrc = 'https://drive.google.com/thumbnail?id=' + item.id + '&sz=w1280';
+                const psrc = item.yt ? 'https://i.ytimg.com/vi/' + item.yt + '/maxresdefault.jpg' : videoThumb(item, 1280);
+                pimg.onerror = item.yt ? ()=>{ pimg.onerror = null; pimg.src = videoThumb(item, 1280); } : null;
                 if(pimg.getAttribute('src') !== psrc) pimg.src = psrc;
             }
             if(autoPlay){
-                mountLoungeFrame(item.id, holder, spinnerEl);
+                mountLoungeFrame(item, holder, spinnerEl);
             } else {
                 const old = document.getElementById('loungeFrame');
                 if(old) old.remove();
@@ -3132,7 +3163,7 @@
                 const isCurrent = (i === currentLoungeIndex);
                 const title = getVal(v.title);
                 const tag = getVal(v.tag);
-                const thumb = 'https://drive.google.com/thumbnail?id=' + v.id + '&sz=w360';
+                const thumb = videoThumb(v, 360);
                 return '<div class="cinema-item' + (isCurrent ? ' active' : '') + '" data-lounge-idx="' + i + '">' +
                     '<div class="cinema-item-thumb">' +
                         '<img src="' + thumb + '" alt="" loading="lazy">' +
@@ -3363,6 +3394,7 @@
                     }
                 });
                 // Drive "[videos]" folder / DEFAULT_DRIVE_VIDEOS → Embedded Cinema Lounge
+                if(data.youtube_links && typeof data.youtube_links === 'object') window.__ytMap = data.youtube_links;
                 const videoList = (Array.isArray(data.drive_videos) && data.drive_videos.length) ? data.drive_videos : DEFAULT_DRIVE_VIDEOS;
                 renderCinemaLounge(videoList);
 
