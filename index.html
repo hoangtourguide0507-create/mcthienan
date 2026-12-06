@@ -30,49 +30,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- AOS Animation Library CDN -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-
-    <!-- Lenis Smooth Inertia Scroll CDN -->
-    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
     <!-- Alpine.js Collapse Plugin & Core CDN -->
     <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.17.6/dist/cdn.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"></script>
 
-    <!-- Tailwind Config -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        luxury: {
-                            bg: '#FBF3F6',           /* Pearl White */
-                            card: '#FFFFFF',         /* Pure White */
-                            gold: '#B08D57',         /* Bronze Gold */
-                            goldHover: '#95773F',
-                            roseDust: '#D8B4A0',     /* Rose Dust */
-                            blush: '#D5A9B8',        /* Bright Pearl Rose (secondary accent) */
-                            blushDeep: '#C3839B',    /* Bright Rose (primary accent) */
-                            blushSoft: '#F7E7ED',    /* Pearl Pink Wash */
-                            textDark: '#241C1E',     /* Rich Charcoal */
-                            textMuted: '#93818A',   /* Warm Rose Taupe */
-                            border: '#F0DEE5'
-                        }
-                    },
-                    fontFamily: {
-                        heading: ['Manrope', 'sans-serif'],
-                        body: ['Manrope', 'sans-serif'],
-                        script: ['Manrope', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
     
     <style>
         /* ==========================================================
@@ -1049,6 +1014,9 @@
 
 
     </style>
+    <!-- Tailwind đã biên dịch sẵn (thay cho cdn.tailwindcss.com) — build lại: xem tailwind/README.md.
+         Đặt sau <style> để thứ tự ưu tiên giống bản CDN cũ (CDN chèn CSS vào cuối <head>). -->
+    <link rel="stylesheet" href="assets/css/tailwind.css">
 </head>
 <body class="bg-luxury-bg text-luxury-textDark font-body antialiased overflow-x-hidden selection:bg-luxury-blushDeep selection:text-white" x-data="{ mobileMenu: false }">
 <canvas id="webgl-3d-layer" style="position:fixed; inset:0; width:100vw; height:100vh; z-index:0; pointer-events:none;"></canvas>
@@ -1858,6 +1826,9 @@
         <p class="text-[10px] sm:text-[11px] text-luxury-textMuted font-light mt-4 sm:mt-6">© 2026 MC Thiên Ân. All Rights Reserved.</p>
     </footer>
 
+    <!-- AOS + Lenis: nạp ở cuối <body> (ngay trước script dùng chúng) để không chặn hiển thị trang -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
     <!-- JS COUNTER ANIMATION & AOS INITIALIZATION -->
     <script>
         AOS.init({
