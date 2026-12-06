@@ -1144,6 +1144,25 @@
         .vault-filter-btn.active, .vault-filter-btn:hover{ color:#241C1E !important; }
         .vault-filter-btn.active::after{ transform:scaleX(1); }
         footer .font-heading{ font-weight:300; font-size:2.1rem; }
+
+        /* ---- film strip under each curated composition ---- */
+        .cat-strip{ margin-top:22px; }
+        .cat-strip-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:12px; }
+        .cat-strip-label{ font-size:10.5px; letter-spacing:.28em; text-transform:uppercase; color:#93818A; }
+        .cat-strip-count{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:22px; color:#C3839B; line-height:1; }
+        .cat-strip-viewport{ overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; cursor:grab;
+            -webkit-mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+        .cat-strip-viewport::-webkit-scrollbar{ display:none; }
+        .cat-strip.is-dragging .cat-strip-viewport{ cursor:grabbing; }
+        .cat-strip-track{ display:flex; gap:10px; width:max-content; }
+        .cat-strip-item{ position:relative; flex:none; width:118px; aspect-ratio:4/5; padding:0; border:0; border-radius:12px; overflow:hidden;
+            background:#F2E4E9; cursor:zoom-in; }
+        @media (min-width:640px){ .cat-strip-item{ width:150px; } .cat-strip-track{ gap:12px; } }
+        @media (min-width:1024px){ .cat-strip-item{ width:170px; border-radius:16px; } }
+        .cat-strip-item img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .8s ease, transform 1s var(--lux-ease), filter .6s;
+            filter:saturate(.9); user-select:none; -webkit-user-drag:none; }
+        .cat-strip-item img.is-loaded{ opacity:1; }
+        @media (hover:hover){ .cat-strip-item:hover img{ transform:scale(1.06); filter:saturate(1.05); } }
     </style>
     <!-- Tailwind đã biên dịch sẵn (thay cho cdn.tailwindcss.com) — build lại: xem tailwind/README.md.
          Đặt sau <style> để thứ tự ưu tiên giống bản CDN cũ (CDN chèn CSS vào cuối <head>). -->
@@ -3375,10 +3394,39 @@
             document.body.appendChild(c);
             let x=0,y=0,cx=0,cy=0;
             window.addEventListener('mousemove', e=>{ x=e.clientX; y=e.clientY; c.classList.add('on');
-                c.classList.toggle('view', !!(e.target.closest && e.target.closest('.cat-gallery-item, [data-key^="about_portrait"]'))); }, {passive:true});
+                c.classList.toggle('view', !!(e.target.closest && e.target.closest('.cat-gallery-item, .cat-strip-item, [data-key^="about_portrait"]'))); }, {passive:true});
             document.addEventListener('mouseleave', ()=> c.classList.remove('on'));
             (function loop(){ cx += (x-cx)*0.2; cy += (y-cy)*0.2; c.style.transform = 'translate3d('+cx+'px,'+cy+'px,0)'; requestAnimationFrame(loop); })();
         })();
+
+        // slow, endless film strip that the visitor can also swipe/drag; pauses on hover/touch
+        function initFilmStrip(strip, loop){
+            const vp = strip.querySelector('.cat-strip-viewport');
+            if(vp._init) return; vp._init = true;
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let paused = false, visible = false, resumeT = 0, pos = 0;
+            const speed = window.innerWidth < 640 ? 0.35 : 0.5; // px per frame
+            new IntersectionObserver(es=> es.forEach(e=> visible = e.isIntersecting)).observe(vp);
+            const pause = ()=>{ paused = true; clearTimeout(resumeT); };
+            const resume = (ms)=>{ clearTimeout(resumeT); resumeT = setTimeout(()=>{ paused = false; pos = vp.scrollLeft; }, ms); };
+            vp.addEventListener('mouseenter', pause); vp.addEventListener('mouseleave', ()=> resume(400));
+            vp.addEventListener('touchstart', pause, {passive:true}); vp.addEventListener('touchend', ()=> resume(2500), {passive:true});
+            // mouse drag to scrub on desktop
+            let down = false, sx = 0, sl = 0, moved = 0;
+            vp.addEventListener('pointerdown', e=>{ if(e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = vp.scrollLeft; });
+            window.addEventListener('pointermove', e=>{ if(!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); vp.scrollLeft = sl - dx; strip.classList.toggle('is-dragging', moved > 6); });
+            window.addEventListener('pointerup', ()=>{ if(!down) return; down = false; pos = vp.scrollLeft; setTimeout(()=> strip.classList.remove('is-dragging'), 0); });
+            if(reduced || !loop) return;
+            (function tick(){
+                if(!paused && visible && !down){
+                    pos += speed;
+                    const half = vp.scrollWidth / 2;
+                    if(pos >= half) pos -= half;
+                    vp.scrollLeft = pos;
+                } else if(paused || down){ pos = vp.scrollLeft; const half = vp.scrollWidth / 2; if(pos >= half){ pos -= half; vp.scrollLeft = pos; } }
+                requestAnimationFrame(tick);
+            })();
+        }
         // ---- PHOTO-FIRST: render every category photo inline as a lazy masonry grid ----
         function galleryThumb(src){
             // Drive images: ask for a smaller rendition for the grid; the lightbox keeps the full size
@@ -3400,30 +3448,45 @@
                     anchor.parentNode.insertBefore(grid, anchor);
                 }
                 grid.innerHTML = '';
-                list.forEach((src, i)=>{
+                const CURATED = 5; // 1 feature + 4: a calm, curated composition per category
+                function tile(src, i, cls){
                     const b = document.createElement('button');
                     b.type = 'button';
-                    b.className = 'cat-gallery-item' + (i === 0 ? ' is-feature' : '');
+                    b.className = cls;
                     b.setAttribute('aria-label', 'Xem ảnh ' + (i+1) + ' / ' + list.length);
                     const im = document.createElement('img');
                     im.loading = i < 3 ? 'eager' : 'lazy';
-                    if(i === 0) im.src = src; // feature tile gets the full-size image
                     im.decoding = 'async';
                     im.alt = 'MC Thiên Ân dẫn sự kiện';
+                    im.draggable = false;
                     im.onload = ()=> im.classList.add('is-loaded');
                     im.onerror = ()=> b.remove();
-                    if(i !== 0) im.src = galleryThumb(src);
+                    im.src = i === 0 ? src : galleryThumb(src); // feature tile gets the full-size image
                     b.appendChild(im);
-                    b.addEventListener('click', ()=> openGalleryLightbox(cat, i));
-                    grid.appendChild(b);
-                });
-                let count = panel.querySelector('.cat-gallery-count');
-                if(!count){
-                    count = document.createElement('p');
-                    count.className = 'cat-gallery-count mt-3';
-                    grid.parentNode.insertBefore(count, grid.nextSibling);
+                    b.addEventListener('click', (e)=>{ if(b.closest('.cat-strip.is-dragging')) return; openGalleryLightbox(cat, i); });
+                    return b;
                 }
-                count.textContent = list.length ? (list.length < 10 ? '0' : '') + list.length + ' khoảnh khắc · moments' : '';
+                list.slice(0, CURATED).forEach((src, i)=> grid.appendChild(tile(src, i, 'cat-gallery-item' + (i === 0 ? ' is-feature' : ''))));
+
+                // the rest glide by slowly as a film strip: every photo visible, no "view more" click
+                let strip = panel.querySelector('.cat-strip');
+                const rest = list.slice(CURATED);
+                if(rest.length){
+                    if(!strip){
+                        strip = document.createElement('div');
+                        strip.className = 'cat-strip';
+                        strip.innerHTML = '<div class="cat-strip-head"><span class="cat-strip-label i18n"><span class="vi">Thêm khoảnh khắc</span><span class="en">More moments</span></span><span class="cat-strip-count"></span></div><div class="cat-strip-viewport"><div class="cat-strip-track"></div></div>';
+                        grid.parentNode.insertBefore(strip, grid.nextSibling);
+                    }
+                    strip.querySelector('.cat-strip-count').textContent = '+' + rest.length;
+                    const track = strip.querySelector('.cat-strip-track');
+                    track.innerHTML = '';
+                    rest.forEach((src, k)=> track.appendChild(tile(src, CURATED + k, 'cat-strip-item')));
+                    if(rest.length >= 3) rest.forEach((src, k)=>{ const t = tile(src, CURATED + k, 'cat-strip-item'); t.setAttribute('aria-hidden','true'); t.tabIndex = -1; track.appendChild(t); });
+                    initFilmStrip(strip, rest.length >= 3);
+                } else if(strip){ strip.remove(); }
+                const oldCount = panel.querySelector('.cat-gallery-count');
+                if(oldCount) oldCount.remove();
             });
             luxDecorateChapters();
             // chip bar: one chip per category, in current display order
