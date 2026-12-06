@@ -28,6 +28,7 @@
     <meta name="twitter:image" content="https://event.mcthienan.com/assets/thumbnail.jpg">
     
     <!-- Google Fonts -->
+    <link rel="preconnect" href="https://drive.google.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
@@ -1184,6 +1185,25 @@
         /* ghost numerals: desktop only, so they never sit on top of a title */
         @media (max-width:1023px){ .photo-first .cat-chapter::before{ display:none; } }
         @media (min-width:1024px){ .photo-first .cat-chapter::before{ -webkit-text-stroke:1px rgba(195,131,155,.22); } }
+
+        /* ---- video lounge: poster facade + phone-friendly playlist ---- */
+        .lounge-poster{ position:absolute; inset:0; z-index:12; padding:0; border:0; background:#000; cursor:pointer; display:block; width:100%; }
+        .lounge-poster.is-hidden{ display:none; }
+        .lounge-poster img{ width:100%; height:100%; object-fit:cover; opacity:.85; transition:opacity .4s, transform 1.2s var(--lux-ease, ease); }
+        .lounge-poster:hover img{ opacity:1; transform:scale(1.02); }
+        .lounge-poster-play{ position:absolute; left:50%; top:50%; width:74px; height:74px; margin:-37px 0 0 -37px; border-radius:50%;
+            background:rgba(255,255,255,.92); box-shadow:0 10px 40px rgba(0,0,0,.35); }
+        .lounge-poster-play::after{ content:''; position:absolute; left:30px; top:24px; border-style:solid; border-width:13px 0 13px 21px;
+            border-color:transparent transparent transparent #C3839B; }
+        @media (max-width:1023px){
+            .lounge-side{ height:auto !important; }
+            .lounge-list{ display:flex !important; flex-direction:row; gap:10px; overflow-x:auto !important; overflow-y:hidden !important;
+                max-height:none !important; scroll-snap-type:x mandatory; padding:14px !important; -webkit-overflow-scrolling:touch; }
+            .lounge-list > * + *{ margin-top:0 !important; }
+            .lounge-list .cinema-item{ flex:none; width:58%; max-width:240px; flex-direction:column; align-items:stretch; scroll-snap-align:start; }
+            .lounge-list .cinema-item-thumb{ width:100% !important; height:auto !important; aspect-ratio:16/9; }
+            .lounge-list .cinema-item h5{ white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+        }
     </style>
     <!-- Tailwind đã biên dịch sẵn (thay cho cdn.tailwindcss.com) — build lại: xem tailwind/README.md.
          Đặt sau <style> để thứ tự ưu tiên giống bản CDN cũ (CDN chèn CSS vào cuối <head>). -->
@@ -1844,7 +1864,7 @@
                     <div class="flex items-center justify-between gap-3 mb-3">
                         <div class="flex items-center gap-2 overflow-hidden">
                             <span id="loungeBadgeTag" class="px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase bg-luxury-blushDeep/25 border border-luxury-blushDeep/40 text-luxury-blush shrink-0">Song Ngữ & Quốc Tế</span>
-                            <h3 id="loungeActiveTitle" class="text-sm sm:text-base lg:text-lg font-medium text-white truncate">Love At Altitude | Gala & Luxury Showcase</h3>
+                            <h3 id="loungeActiveTitle" class="hidden lg:block text-sm sm:text-base lg:text-lg font-medium text-white truncate">Love At Altitude | Gala & Luxury Showcase</h3>
                         </div>
                         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 text-white/70 text-xs">
                             <button type="button" id="loungePrevBtn" class="w-8 h-8 rounded-full border border-white/20 bg-white/5 flex items-center justify-center hover:border-luxury-blushDeep hover:bg-luxury-blushDeep hover:text-white transition-all active:scale-90" title="Clip trước">&#9664;</button>
@@ -1859,12 +1879,14 @@
                     <!-- Screen Holder with Ambient Lighting & Facade -->
                     <div class="video-card-holder aspect-video w-full rounded-xl sm:rounded-2xl overflow-hidden relative shadow-2xl" id="loungePlayerHolder">
                         <div class="video-lightbox-spinner hide" id="loungeSpinner"><span></span></div>
-                        <iframe id="loungeFrame" class="absolute inset-0 w-full h-full border-0 z-10" src="" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" playsinline webkit-playsinline allowfullscreen></iframe>
+                        <!-- the Drive player <iframe> is only created when a visitor actually picks a video (see mountLoungeFrame) -->
+                        <button type="button" id="loungePoster" class="lounge-poster" aria-label="Phát video"><img alt="" decoding="async"><span class="lounge-poster-play" aria-hidden="true"></span></button>
                     </div>
 
                     <!-- Bottom Bar in Theater -->
                     <div class="mt-3 sm:mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-white/60">
-                        <p id="loungeActiveDesc" class="font-light text-white/75 text-xs truncate max-w-xl">Dẫn dắt dạ tiệc sang trọng song ngữ Anh - Việt với phong thái tinh tế.</p>
+                        <p id="loungeActiveTitleM" class="lg:hidden text-sm font-medium text-white leading-snug"></p>
+                        <p id="loungeActiveDesc" class="font-light text-white/75 text-xs lg:truncate max-w-xl">Dẫn dắt dạ tiệc sang trọng song ngữ Anh - Việt với phong thái tinh tế.</p>
                         <div class="flex items-center gap-2 shrink-0">
                             <span class="text-[10px] uppercase tracking-widest text-emerald-400 font-semibold flex items-center gap-1.5">
                                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> 4K Ultra HD
@@ -1874,7 +1896,7 @@
                 </div>
 
                 <!-- RIGHT: Interactive Playlist (32%) -->
-                <div class="lg:w-[32%] flex flex-col h-[480px] lg:h-auto bg-[#171114]">
+                <div class="lounge-side lg:w-[32%] flex flex-col lg:h-auto bg-[#171114]">
                     <!-- Playlist Header -->
                     <div class="p-3.5 sm:p-5 border-b border-white/10 flex items-center justify-between bg-[#130E10]">
                         <div>
@@ -1890,7 +1912,7 @@
                     </div>
 
                     <!-- Scrollable Playlist Cards -->
-                    <div class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2 custom-scrollbar" id="loungePlaylistItems" style="max-height: 520px;">
+                    <div class="lounge-list flex-1 overflow-y-auto p-3 sm:p-4 space-y-2 custom-scrollbar" id="loungePlaylistItems">
                         <!-- Injected by JavaScript -->
                     </div>
                 </div>
@@ -2581,6 +2603,7 @@
             const getVal = (v)=> (typeof v === 'object' && v !== null) ? (v[lang] || v.vi || v.en || '') : (v || '');
 
             if(titleEl) titleEl.textContent = getVal(item.title);
+            { const tM = document.getElementById('loungeActiveTitleM'); if(tM) tM.textContent = getVal(item.title); }
             if(tagEl) tagEl.textContent = getVal(item.tag) || 'Video Highlight';
             if(descEl) descEl.textContent = getVal(item.desc);
             if(counterEl) counterEl.textContent = (currentCinemaIndex + 1) + ' / ' + currentCinemaList.length;
@@ -2927,13 +2950,39 @@
             const frameEl = document.getElementById('loungeFrame');
             if(frameEl && isLoungePlaying){
                 isLoungePlaying = false;
-                frameEl.src = '';
-                frameEl.style.display = 'none';
+                frameEl.remove();
                 if(holder && currentLoungeList && currentLoungeList[currentLoungeIndex]){
                     playLoungeIndex(currentLoungeIndex, false);
                 }
             }
         };
+
+        // A brand-new <iframe> per video: reusing one and changing its src is what left
+        // some phones (iOS Safari) stuck on the old clip when another video was tapped.
+        function mountLoungeFrame(id, holder, spinnerEl){
+            const old = document.getElementById('loungeFrame');
+            if(old) old.remove();
+            const f = document.createElement('iframe');
+            f.id = 'loungeFrame';
+            f.className = 'absolute inset-0 w-full h-full border-0 z-10';
+            f.setAttribute('allow', 'autoplay; fullscreen; encrypted-media; picture-in-picture');
+            f.setAttribute('allowfullscreen', '');
+            f.setAttribute('playsinline', '');
+            f.title = 'Video';
+            if(spinnerEl){
+                spinnerEl.classList.remove('hide');
+                const t = setTimeout(()=> spinnerEl.classList.add('hide'), 2500);
+                f.onload = ()=>{ clearTimeout(t); spinnerEl.classList.add('hide'); };
+            }
+            f.src = 'https://drive.google.com/file/d/' + id + '/preview?autoplay=1';
+            holder.appendChild(f);
+            const poster = document.getElementById('loungePoster');
+            if(poster) poster.classList.add('is-hidden');
+        }
+        (function(){
+            const poster = document.getElementById('loungePoster');
+            if(poster) poster.addEventListener('click', ()=> playLoungeIndex(currentLoungeIndex, true));
+        })();
 
         function renderCinemaLounge(list, filterTag){
             const sourceList = (Array.isArray(list) && list.length) ? list : (window.__lastDriveVideos || DEFAULT_DRIVE_VIDEOS);
@@ -2979,14 +3028,14 @@
             const counterEl = document.getElementById('loungeCounter');
 
             if(titleEl) titleEl.textContent = getVal(item.title);
+            { const tM = document.getElementById('loungeActiveTitleM'); if(tM) tM.textContent = getVal(item.title); }
             if(tagEl) tagEl.textContent = getVal(item.tag) || 'Video Highlight';
             if(descEl) descEl.textContent = getVal(item.desc);
             if(counterEl) counterEl.textContent = (currentLoungeIndex + 1) + ' / ' + currentLoungeList.length;
 
             const holder = document.getElementById('loungePlayerHolder');
-            const frameEl = document.getElementById('loungeFrame');
             const spinnerEl = document.getElementById('loungeSpinner');
-            if(!holder || !frameEl) return;
+            if(!holder) return;
 
             // Ambient background stage lighting phản chiếu màu video
             let ambient = holder.querySelector('.video-ambient-layer');
@@ -3011,25 +3060,19 @@
             }
 
             isLoungePlaying = !!autoPlay;
-            frameEl.style.display = 'block';
-            frameEl.style.opacity = '1';
-
-            if(spinnerEl){
-                spinnerEl.classList.remove('hide');
-                const hideSpinnerTimer = setTimeout(()=>{
-                    if(spinnerEl) spinnerEl.classList.add('hide');
-                }, 1000);
-
-                frameEl.onload = ()=>{
-                    clearTimeout(hideSpinnerTimer);
-                    if(spinnerEl) spinnerEl.classList.add('hide');
-                };
+            const poster = document.getElementById('loungePoster');
+            if(poster){
+                const pimg = poster.querySelector('img');
+                const psrc = 'https://drive.google.com/thumbnail?id=' + item.id + '&sz=w1280';
+                if(pimg.getAttribute('src') !== psrc) pimg.src = psrc;
             }
-
-            // Gán URL preview trực tiếp: nếu autoPlay (chọn từ playlist hoặc next/prev) thì dùng ?autoplay=1
-            const targetSrc = 'https://drive.google.com/file/d/' + item.id + '/preview' + (autoPlay ? '?autoplay=1' : '');
-            if(frameEl.src !== targetSrc){
-                frameEl.src = targetSrc;
+            if(autoPlay){
+                mountLoungeFrame(item.id, holder, spinnerEl);
+            } else {
+                const old = document.getElementById('loungeFrame');
+                if(old) old.remove();
+                if(poster) poster.classList.remove('is-hidden');
+                if(spinnerEl) spinnerEl.classList.add('hide');
             }
 
             // Đồng bộ highlight cho item trong Playlist
@@ -3068,8 +3111,12 @@
                 if(autoPlay){
                     const activeItemEl = playlistContainer.querySelector('.cinema-item.active');
                     if(activeItemEl){
-                        const topPos = activeItemEl.offsetTop - playlistContainer.offsetTop;
-                        playlistContainer.scrollTo({ top: Math.max(0, topPos - 12), behavior: 'smooth' });
+                        if(window.innerWidth < 1024){
+                            playlistContainer.scrollTo({ left: Math.max(0, activeItemEl.offsetLeft - 16), behavior: 'smooth' });
+                        } else {
+                            const topPos = activeItemEl.offsetTop - playlistContainer.offsetTop;
+                            playlistContainer.scrollTo({ top: Math.max(0, topPos - 12), behavior: 'smooth' });
+                        }
                     }
                 }
             }
@@ -3129,6 +3176,7 @@
                 const tagEl = document.getElementById('loungeBadgeTag');
                 const descEl = document.getElementById('loungeActiveDesc');
                 if(titleEl) titleEl.textContent = getVal(item.title);
+            { const tM = document.getElementById('loungeActiveTitleM'); if(tM) tM.textContent = getVal(item.title); }
                 if(tagEl) tagEl.textContent = getVal(item.tag) || 'Video Highlight';
                 if(descEl) descEl.textContent = getVal(item.desc);
             }
@@ -3423,10 +3471,13 @@
 
         // hide the floating dock / back-to-top while the visitor is looking at photos (they covered the corners)
         (function floatingButtonsYield(){
-            const ex = document.getElementById('expertise');
-            if(!ex || !('IntersectionObserver' in window)) return;
-            new IntersectionObserver(es=> es.forEach(e=> document.body.classList.toggle('in-gallery', e.isIntersecting)),
-                {rootMargin:'-15% 0px -15% 0px'}).observe(ex);
+            if(!('IntersectionObserver' in window)) return;
+            const seen = new Set();
+            const io = new IntersectionObserver(es=>{
+                es.forEach(e=> e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+                document.body.classList.toggle('in-gallery', seen.size > 0);
+            }, {rootMargin:'-15% 0px -15% 0px'});
+            ['expertise','video-vault'].forEach(id=>{ const el = document.getElementById(id); if(el) io.observe(el); });
             let lastY = window.scrollY;
             window.addEventListener('scroll', ()=>{ const y = window.scrollY; document.body.classList.toggle('scrolling-up', y < lastY - 4); if(Math.abs(y-lastY) > 4) lastY = y; }, {passive:true});
         })();
