@@ -5,8 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MC Song Ngữ Thiên Ân | High-Fashion & Luxury Event Host</title>
 
+    <meta name="description" content="MC song ngữ Việt - Anh Thiên Ân: dẫn chương trình tiệc cưới cao cấp, thảm đỏ, gala, ra mắt thương hiệu và hội nghị quốc tế.">
+    <meta name="theme-color" content="#FBF3F6">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/thumbnail.jpg">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Thiên Ân", "jobTitle": "MC song ngữ Việt - Anh / Bilingual Event Host", "description": "MC song ngữ Việt - Anh Thiên Ân: dẫn chương trình tiệc cưới cao cấp, thảm đỏ, gala, ra mắt thương hiệu và hội nghị quốc tế.", "image": "assets/photos/about-portrait.webp", "knowsLanguage": ["vi", "en"]}</script>
+
     <!-- Open Graph / social share preview -->
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:locale:alternate" content="en_US">
     <meta property="og:title" content="MC Song Ngữ Thiên Ân | High-Fashion & Luxury Event Host">
     <meta property="og:description" content="MC song ngữ Việt - Anh cho tiệc cưới cao cấp, thảm đỏ, gala và hội nghị quốc tế.">
     <meta property="og:image" content="assets/thumbnail.jpg">
@@ -33,8 +41,8 @@
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
     <!-- Alpine.js Collapse Plugin & Core CDN -->
-    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.17.6/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"></script>
 
     <!-- Tailwind Config -->
     <script>
@@ -1177,7 +1185,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-16 items-center">
                 <div class="lg:col-span-5 relative" data-aos="fade-right" data-aos-duration="1200" data-parallax="16">
                     <div class="aspect-[3/4] rounded-2xl bg-luxury-bg border border-luxury-border overflow-hidden relative luxury-shadow img-placeholder has-img" data-key="about_portrait">
-                        <img src="assets/photos/about-portrait.webp" alt="" loading="lazy" decoding="async"
+                        <img src="assets/photos/about-portrait.webp" alt="Chân dung MC Thiên Ân" loading="lazy" decoding="async"
                              style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
                     </div>
                 </div>
@@ -2239,6 +2247,11 @@
                 if(href) el.setAttribute('href', href);
             });
         }
+        function imageAlt(key){
+            if(key === 'about_portrait') return 'Chân dung MC Thiên Ân';
+            if(/^cat\d+_/.test(key)) return 'MC Thiên Ân dẫn sự kiện';
+            return '';
+        }
         function setImage(key, dataUrl){
             if(!dataUrl) return;
             document.querySelectorAll('[data-key="'+key+'"]').forEach(el=>{
@@ -2246,7 +2259,7 @@
                 el.classList.add('has-img');
                 const img = document.createElement('img');
                 img.src = dataUrl;
-                img.alt = '';
+                img.alt = imageAlt(key);
                 img.loading = 'lazy';
                 img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;';
                 el.style.position = 'relative';
@@ -3125,8 +3138,11 @@
                     el.style.display = on ? '' : 'none';
                 });
             });
-            if(data.hero_bg_photo){
-                const layer = document.getElementById('heroBgLayer');
+            const heroLayer = document.getElementById('heroBgLayer');
+            const heroCurrent = heroLayer && heroLayer.querySelector('img');
+            // same photo as the baked-in responsive <img> → keep it (srcset + no second download)
+            if(data.hero_bg_photo && !(heroCurrent && heroCurrent.getAttribute('src') === data.hero_bg_photo)){
+                const layer = heroLayer;
                 layer.querySelectorAll('img').forEach(el=> el.remove());
                 const img = document.createElement('img');
                 img.src = data.hero_bg_photo;
