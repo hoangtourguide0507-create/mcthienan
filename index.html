@@ -1031,11 +1031,12 @@
         .photo-first [data-cat] > div[x-show]{ padding:0 !important; border:0 !important; display:block !important; height:auto !important; }
         .photo-first [data-cat] > div[x-show] > p{ font-size:14px !important; line-height:1.75; max-width:36rem;
             margin-bottom:22px !important; color:#93818A; }
-        .cat-gallery{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px; margin:0 -20px; }
-        @media (min-width:640px){ .cat-gallery{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:0; } }
-        @media (min-width:1024px){ .cat-gallery{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; } }
+        .cat-gallery{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:0; }
+        @media (min-width:640px){ .cat-gallery{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0; } }
+        @media (min-width:1024px){ .cat-gallery{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; } }
+        @media (min-width:1024px){ .cat-gallery-item{ border-radius:20px; } }
         .cat-gallery-item{ position:relative; display:block; width:100%; aspect-ratio:4/5; padding:0; border:0;
-            background:#F2E4E9; overflow:hidden; cursor:zoom-in; border-radius:2px; }
+            background:#F2E4E9; overflow:hidden; cursor:zoom-in; border-radius:14px; isolation:isolate; }
         .cat-gallery-item.is-feature{ grid-column:span 2; aspect-ratio:3/2; }
         @media (min-width:1024px){ .cat-gallery-item.is-feature{ grid-row:span 2; aspect-ratio:auto; } }
         .cat-gallery-item img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0;
@@ -1113,7 +1114,7 @@
             font-size:10px; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
         @media (hover:none), (max-width:1023px){ .lux-cursor{ display:none; } }
         /* lightbox: crossfade + gentle zoom between photos */
-        #galleryLightboxImg{ transition:opacity .45s ease, transform .7s var(--lux-ease); }
+        #galleryLightboxImg{ border-radius:16px; transition:opacity .45s ease, transform .7s var(--lux-ease); }
         #galleryLightboxImg.lux-swap{ opacity:0; transform:scale(.97); }
         #galleryLightbox{ backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
         /* section titles: thin hairline under the eyebrow label */
@@ -1124,10 +1125,10 @@
 
         /* ---- luxe: about, stats, video tabs, frames ---- */
         .img-placeholder.has-img{ border:0 !important; }
-        #about [data-key="about_portrait"]{ border-radius:2px !important; overflow:visible !important; box-shadow:none !important; }
-        #about [data-key="about_portrait"] img{ border-radius:2px; }
+        #about [data-key="about_portrait"]{ border-radius:28px !important; overflow:visible !important; box-shadow:0 30px 60px -30px rgba(195,131,155,.45) !important; }
+        #about [data-key="about_portrait"] img{ border-radius:28px; }
         #about [data-key="about_portrait"]::after{ content:''; position:absolute; inset:18px -18px -18px 18px; z-index:-1;
-            border:1px solid rgba(195,131,155,.45); pointer-events:none; }
+            border:1px solid rgba(195,131,155,.45); border-radius:32px; pointer-events:none; }
         #about .lg\:col-span-5{ isolation:isolate; }
         #stats-section{ gap:0 !important; border-top:1px solid #F0DEE5; }
         #stats-section .stat-card{ background:none !important; border:0 !important; border-radius:0 !important; box-shadow:none !important;
