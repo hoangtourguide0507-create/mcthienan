@@ -1148,21 +1148,40 @@
         /* ---- film strip under each curated composition ---- */
         .cat-strip{ margin-top:22px; }
         .cat-strip-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:12px; }
-        .cat-strip-label{ font-size:10.5px; letter-spacing:.28em; text-transform:uppercase; color:#93818A; }
+        .cat-strip-label{ font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#6F5F66; display:flex; align-items:baseline; gap:6px; }
+        .cat-strip-hint{ font-size:11px; letter-spacing:.12em; color:#A8677F; display:inline-flex; align-items:center; gap:6px; }
+        .cat-strip-hint i{ font-style:normal; display:inline-block; animation:luxNudge 1.8s ease-in-out infinite; }
+        @keyframes luxNudge{ 0%,100%{ transform:translateX(0); } 50%{ transform:translateX(5px); } }
+        @media (hover:hover) and (min-width:1024px){ .cat-strip-hint .vi::before{ content:''; } }
         .cat-strip-count{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:22px; color:#C3839B; line-height:1; }
         .cat-strip-viewport{ overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; cursor:grab;
             -webkit-mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
         .cat-strip-viewport::-webkit-scrollbar{ display:none; }
         .cat-strip.is-dragging .cat-strip-viewport{ cursor:grabbing; }
         .cat-strip-track{ display:flex; gap:10px; width:max-content; }
-        .cat-strip-item{ position:relative; flex:none; width:118px; aspect-ratio:4/5; padding:0; border:0; border-radius:12px; overflow:hidden;
+        .cat-strip-item{ position:relative; flex:none; width:150px; aspect-ratio:4/5; padding:0; border:0; border-radius:12px; overflow:hidden;
             background:#F2E4E9; cursor:zoom-in; }
-        @media (min-width:640px){ .cat-strip-item{ width:150px; } .cat-strip-track{ gap:12px; } }
-        @media (min-width:1024px){ .cat-strip-item{ width:170px; border-radius:16px; } }
+        @media (min-width:640px){ .cat-strip-item{ width:180px; } .cat-strip-track{ gap:12px; } }
+        @media (min-width:1024px){ .cat-strip-item{ width:200px; border-radius:16px; } }
         .cat-strip-item img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .8s ease, transform 1s var(--lux-ease), filter .6s;
             filter:saturate(.9); user-select:none; -webkit-user-drag:none; }
         .cat-strip-item img.is-loaded{ opacity:1; }
         @media (hover:hover){ .cat-strip-item:hover img{ transform:scale(1.06); filter:saturate(1.05); } }
+
+        /* ---- usability pass ---- */
+        body.in-gallery .watch-clips-dock{ opacity:0 !important; transform:translateY(20px) scale(.96) !important; pointer-events:none !important; }
+        body.in-gallery:not(.scrolling-up) .back-to-top{ opacity:0 !important; transform:translateY(16px) !important; pointer-events:none !important; }
+        /* category bar: fade the right edge so it reads as "more this way" */
+        @media (max-width:1023px){
+            .cat-chips{ -webkit-mask-image:linear-gradient(90deg, #000 82%, transparent); mask-image:linear-gradient(90deg, #000 82%, transparent); }
+            .cat-chip{ font-size:11px; letter-spacing:.12em; }
+        }
+        /* readable muted text on blush */
+        .photo-first [data-cat] > div[x-show] > p, .cat-chip{ color:#6F5F66; }
+        .cat-chip.active{ color:#241C1E; }
+        /* ghost numerals: desktop only, so they never sit on top of a title */
+        @media (max-width:1023px){ .photo-first .cat-chapter::before{ display:none; } }
+        @media (min-width:1024px){ .photo-first .cat-chapter::before{ -webkit-text-stroke:1px rgba(195,131,155,.22); } }
     </style>
     <!-- Tailwind đã biên dịch sẵn (thay cho cdn.tailwindcss.com) — build lại: xem tailwind/README.md.
          Đặt sau <style> để thứ tự ưu tiên giống bản CDN cũ (CDN chèn CSS vào cuối <head>). -->
@@ -2775,6 +2794,7 @@
                 if(marker) marker.textContent = num + ' / 08';
             });
             window.dispatchEvent(new CustomEvent('categories-reordered'));
+            if(typeof buildCatChips === 'function') buildCatChips();
         }
 
         function applyTypography(data){
@@ -3399,18 +3419,27 @@
             (function loop(){ cx += (x-cx)*0.2; cy += (y-cy)*0.2; c.style.transform = 'translate3d('+cx+'px,'+cy+'px,0)'; requestAnimationFrame(loop); })();
         })();
 
+        // hide the floating dock / back-to-top while the visitor is looking at photos (they covered the corners)
+        (function floatingButtonsYield(){
+            const ex = document.getElementById('expertise');
+            if(!ex || !('IntersectionObserver' in window)) return;
+            new IntersectionObserver(es=> es.forEach(e=> document.body.classList.toggle('in-gallery', e.isIntersecting)),
+                {rootMargin:'-15% 0px -15% 0px'}).observe(ex);
+            let lastY = window.scrollY;
+            window.addEventListener('scroll', ()=>{ const y = window.scrollY; document.body.classList.toggle('scrolling-up', y < lastY - 4); if(Math.abs(y-lastY) > 4) lastY = y; }, {passive:true});
+        })();
         // slow, endless film strip that the visitor can also swipe/drag; pauses on hover/touch
         function initFilmStrip(strip, loop){
             const vp = strip.querySelector('.cat-strip-viewport');
             if(vp._init) return; vp._init = true;
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             let paused = false, visible = false, resumeT = 0, pos = 0;
-            const speed = window.innerWidth < 640 ? 0.35 : 0.5; // px per frame
+            const speed = window.innerWidth < 640 ? 0.22 : 0.32; // px per frame: a slow drift, easy to tap
             new IntersectionObserver(es=> es.forEach(e=> visible = e.isIntersecting)).observe(vp);
             const pause = ()=>{ paused = true; clearTimeout(resumeT); };
             const resume = (ms)=>{ clearTimeout(resumeT); resumeT = setTimeout(()=>{ paused = false; pos = vp.scrollLeft; }, ms); };
             vp.addEventListener('mouseenter', pause); vp.addEventListener('mouseleave', ()=> resume(400));
-            vp.addEventListener('touchstart', pause, {passive:true}); vp.addEventListener('touchend', ()=> resume(2500), {passive:true});
+            vp.addEventListener('touchstart', pause, {passive:true}); vp.addEventListener('touchend', ()=> resume(5000), {passive:true});
             // mouse drag to scrub on desktop
             let down = false, sx = 0, sl = 0, moved = 0;
             vp.addEventListener('pointerdown', e=>{ if(e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = vp.scrollLeft; });
@@ -3431,6 +3460,37 @@
         function galleryThumb(src){
             // Drive images: ask for a smaller rendition for the grid; the lightbox keeps the full size
             return /lh3\.googleusercontent\.com\/d\//.test(src) ? src.replace(/=w\d+$/, '=w640') : src;
+        }
+        function buildCatChips(){
+            // chip bar: one chip per category, in current display order
+            const chips = document.getElementById('catChips');
+            if(chips){
+                chips.innerHTML = '';
+                document.querySelectorAll('#expertiseList [data-cat]').forEach(panel=>{
+                    const name = panel.querySelector('h3 .i18n');
+                    const c = document.createElement('button');
+                    c.type = 'button'; c.className = 'cat-chip';
+                    c.innerHTML = name ? name.innerHTML : panel.getAttribute('data-cat');
+                    c.classList.add('i18n');
+                    c.addEventListener('click', ()=>{
+                        const y = panel.getBoundingClientRect().top + window.scrollY - 120;
+                        if(window.__lenis) window.__lenis.scrollTo(y); else window.scrollTo({top:y, behavior:'smooth'});
+                    });
+                    c._panel = panel;
+                    chips.appendChild(c);
+                });
+                const io = new IntersectionObserver(entries=>{
+                    entries.forEach(e=>{
+                        if(!e.isIntersecting) return;
+                        chips.querySelectorAll('.cat-chip').forEach(c=>{
+                            const on = c._panel === e.target;
+                            c.classList.toggle('active', on);
+                            if(on) c.scrollIntoView({block:'nearest', inline:'center'});
+                        });
+                    });
+                }, {rootMargin:'-40% 0px -55% 0px'});
+                chips.querySelectorAll('.cat-chip').forEach(c=> io.observe(c._panel));
+            }
         }
         function renderCategoryGalleries(){
             const imgs = window.categoryImages || {};
@@ -3471,11 +3531,12 @@
                 // the rest glide by slowly as a film strip: every photo visible, no "view more" click
                 let strip = panel.querySelector('.cat-strip');
                 const rest = list.slice(CURATED);
+                const isTouch = window.matchMedia('(hover:none)').matches;
                 if(rest.length){
                     if(!strip){
                         strip = document.createElement('div');
                         strip.className = 'cat-strip';
-                        strip.innerHTML = '<div class="cat-strip-head"><span class="cat-strip-label i18n"><span class="vi">Thêm khoảnh khắc</span><span class="en">More moments</span></span><span class="cat-strip-count"></span></div><div class="cat-strip-viewport"><div class="cat-strip-track"></div></div>';
+                        strip.innerHTML = '<div class="cat-strip-head"><span class="cat-strip-label"><span class="cat-strip-count"></span> <span class="i18n"><span class="vi">khoảnh khắc khác</span><span class="en">more moments</span></span></span><span class="cat-strip-hint i18n"><span class="vi">'+(isTouch?'Vuốt':'Kéo')+' để xem thêm</span><span class="en">'+(isTouch?'Swipe':'Drag')+' for more</span><i>→</i></span></div><div class="cat-strip-viewport"><div class="cat-strip-track"></div></div>';
                         grid.parentNode.insertBefore(strip, grid.nextSibling);
                     }
                     strip.querySelector('.cat-strip-count').textContent = '+' + rest.length;
@@ -3489,35 +3550,7 @@
                 if(oldCount) oldCount.remove();
             });
             luxDecorateChapters();
-            // chip bar: one chip per category, in current display order
-            const chips = document.getElementById('catChips');
-            if(chips){
-                chips.innerHTML = '';
-                document.querySelectorAll('#expertiseList [data-cat]').forEach(panel=>{
-                    const name = panel.querySelector('h3 .i18n');
-                    const c = document.createElement('button');
-                    c.type = 'button'; c.className = 'cat-chip';
-                    c.innerHTML = name ? name.innerHTML : panel.getAttribute('data-cat');
-                    c.classList.add('i18n');
-                    c.addEventListener('click', ()=>{
-                        const y = panel.getBoundingClientRect().top + window.scrollY - 120;
-                        if(window.__lenis) window.__lenis.scrollTo(y); else window.scrollTo({top:y, behavior:'smooth'});
-                    });
-                    c._panel = panel;
-                    chips.appendChild(c);
-                });
-                const io = new IntersectionObserver(entries=>{
-                    entries.forEach(e=>{
-                        if(!e.isIntersecting) return;
-                        chips.querySelectorAll('.cat-chip').forEach(c=>{
-                            const on = c._panel === e.target;
-                            c.classList.toggle('active', on);
-                            if(on) c.scrollIntoView({block:'nearest', inline:'center'});
-                        });
-                    });
-                }, {rootMargin:'-40% 0px -55% 0px'});
-                chips.querySelectorAll('.cat-chip').forEach(c=> io.observe(c._panel));
-            }
+            buildCatChips();
         }
         // ---- "Xem thêm ảnh" gallery lightbox: shows every photo for a category ----
         const galleryLightbox = document.getElementById('galleryLightbox');

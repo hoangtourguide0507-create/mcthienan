@@ -15,7 +15,7 @@ module.exports = {
           blushDeep: '#C3839B',    /* Bright Rose (primary accent) */
           blushSoft: '#F7E7ED',    /* Pearl Pink Wash */
           textDark: '#241C1E',     /* Rich Charcoal */
-          textMuted: '#93818A',    /* Warm Rose Taupe */
+          textMuted: '#7A6870',    /* Warm Rose Taupe (darkened for readability) */
           border: '#F0DEE5'
         }
       },
