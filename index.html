@@ -1013,6 +1013,32 @@
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(219,129,153,0.5); }
 
 
+
+        /* ===== PHOTO-FIRST GALLERY: every category shows ALL its photos inline (no "Xem thêm ảnh") ===== */
+        .cat-gallery{ column-count:2; column-gap:8px; }
+        @media (min-width:640px){ .cat-gallery{ column-count:3; column-gap:12px; } }
+        @media (min-width:1024px){ .cat-gallery{ column-count:4; column-gap:14px; } }
+        .cat-gallery-item{ display:block; width:100%; margin:0 0 8px; padding:0; border:0; background:#F7E7ED;
+            border-radius:12px; overflow:hidden; cursor:zoom-in; break-inside:avoid; position:relative; }
+        @media (min-width:640px){ .cat-gallery-item{ margin-bottom:12px; } }
+        .cat-gallery-item img{ display:block; width:100%; height:auto; min-height:120px; object-fit:cover;
+            transition:transform .6s cubic-bezier(.2,.7,.2,1), opacity .5s; opacity:0; }
+        .cat-gallery-item img.is-loaded{ opacity:1; min-height:0; }
+        .cat-gallery-item:hover img{ transform:scale(1.04); }
+        .cat-gallery-count{ font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#93818A; }
+        /* compact sticky chip bar to jump between categories */
+        .cat-chips{ position:sticky; top:0; z-index:30; display:flex; gap:8px; overflow-x:auto; padding:10px 0;
+            margin:0 -20px 18px; padding-left:20px; padding-right:20px; background:rgba(251,243,246,.92);
+            backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); scrollbar-width:none; }
+        .cat-chips::-webkit-scrollbar{ display:none; }
+        .cat-chip{ flex:none; font-size:12px; padding:7px 14px; border-radius:999px; border:1px solid #F0DEE5;
+            background:#fff; color:#241C1E; white-space:nowrap; }
+        .cat-chip.active{ background:#C3839B; border-color:#C3839B; color:#fff; }
+        /* photo-first mode hides the decorative pieces that pushed photos below the fold */
+        .photo-first .chapter-divider,
+        .photo-first [data-view-more],
+        .photo-first .cat-collage-legacy,
+        .photo-first .cat-toggle-icon{ display:none !important; }
     </style>
     <!-- Tailwind đã biên dịch sẵn (thay cho cdn.tailwindcss.com) — build lại: xem tailwind/README.md.
          Đặt sau <style> để thứ tự ưu tiên giống bản CDN cũ (CDN chèn CSS vào cuối <head>). -->
@@ -1130,17 +1156,6 @@
         </div>
     </section>
 
-    <!-- MARQUEE BANNER -->
-    <div class="py-4 sm:py-6 border-y border-luxury-border bg-white overflow-hidden">
-        <div class="animate-marquee whitespace-nowrap flex items-center space-x-8 sm:space-x-12 font-heading text-lg sm:text-2xl italic text-luxury-blushDeep/70">
-            <span>• VOGUE & FASHION SHOW</span>
-            <span>• COMMERCIAL BRAND LAUNCH</span>
-            <span>• INTERNATIONAL CELEBRITIES HOST</span>
-            <span>• REAL ESTATE LUXURY EVENTS</span>
-            <span>• MOVIE & RED CARPET PREMIERE</span>
-            <span>• ART & CULTURE EXHIBITION</span>
-        </div>
-    </div>
 
 
 
@@ -1202,53 +1217,32 @@
     </section>
 
     <!-- ROTARY ARC WHEEL — continuous spinning showcase of real event moments -->
-    <section id="arc-wheel-showcase" class="py-12 sm:py-16 bg-white relative overflow-hidden" style="contain:layout paint; isolation:isolate;" x-data="portfolioWheelData()">
-        <div class="max-w-7xl mx-auto px-5 mb-4 text-center">
-            <span class="text-luxury-blushDeep text-xs uppercase tracking-[0.3em] font-medium block mb-1 i18n"><span class="vi">Khoảnh Khắc Sân Khấu</span><span class="en">Moments On Stage</span></span>
-            <h2 class="ty-section-title heading-reveal font-heading text-3xl sm:text-5xl font-normal text-luxury-textDark i18n"><span class="vi">Khoảnh Khắc Sân Khấu MC Thiên Ân</span><span class="en">MC Thiên Ân — Moments On Stage</span></h2>
-            <p class="text-luxury-textMuted text-xs font-light mt-1 i18n"><span class="vi">Vòng quay hình ảnh sự kiện, tự động lướt liên tục.</span><span class="en">A continuous carousel of real event moments.</span></p>
-        </div>
-
-        <div class="arc-wheel-compact-viewport" data-parallax="10">
-            <div class="arc-wheel-compact-track">
-                <template x-for="(item, index) in items" :key="index">
-                    <div class="arc-wheel-compact-item" :style="`transform: rotate(${ index * stepAngle }deg)`">
-                        <div class="arc-wheel-compact-card" :class="item.src ? 'has-img' : ''">
-                            <template x-if="item.src">
-                                <div class="rose-overlay"></div>
-                            </template>
-                            <img x-show="item.src" :src="item.src" alt="" class="real-img-frame" />
-                        </div>
-                    </div>
-                </template>
-            </div>
-        </div>
-    </section>
 
     <!-- 4. EXPERTISE & ACCORDION (TRỌN BỘ 8 DANH MỤC CAO CẤP) -->
     <div class="section-divider" style="--divider-bg:#FBF3F6;">
         <span class="divider-line"></span><span class="divider-mark"></span><span class="divider-line flip"></span>
     </div>
-    <section id="expertise" class="py-20 sm:py-32 bg-luxury-bg" x-data="{ open: {1:true,2:true,3:true,4:true,5:true,6:true,7:true,8:true} }">
+    <section id="expertise" class="photo-first py-16 sm:py-24 bg-luxury-bg" x-data="{ open: {1:true,2:true,3:true,4:true,5:true,6:true,7:true,8:true} }">
         <div class="max-w-7xl mx-auto px-5 sm:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-20" data-aos="fade-up">
                 <span class="text-luxury-blushDeep text-xs uppercase tracking-[0.3em] font-medium i18n"><span class="vi">Lĩnh Vực Hoạt Động</span><span class="en">Fields of Expertise</span></span>
                 <h2 class="ty-section-title heading-reveal font-heading text-3xl sm:text-6xl font-normal mt-2 i18n"><span class="vi">Danh Mục Sự Kiện &amp; Portfolio</span><span class="en">Event Categories &amp; Portfolio</span></h2>
-                <p class="text-luxury-textMuted text-xs font-light mt-3 i18n"><span class="vi">Mỗi danh mục sở hữu bố cục hình ảnh độc bản. Vuốt ngang trên di động để xem trọn vẹn bộ sưu tập.</span><span class="en">Each category features a distinct visual layout. Swipe sideways on mobile to view the full collection.</span></p>
+                <p class="text-luxury-textMuted text-xs font-light mt-3 i18n"><span class="vi">Mỗi danh mục sở hữu bố cục hình ảnh độc bản. Toàn bộ ảnh hiển thị ngay bên dưới, chạm vào ảnh để xem lớn.</span><span class="en">Each category features a distinct visual layout. Swipe sideways on mobile to view the full collection.</span></p>
             </div>
 
+            <nav class="cat-chips" id="catChips" aria-label="Danh mục"></nav>
             <div id="expertiseList" class="space-y-4 sm:space-y-6">
 
                 <!-- 04. INTERNATIONAL CELEBRITIES HOST -->
                 <div data-cat="4" id="cat-panel-1" class="bg-white border border-luxury-border rounded-2xl overflow-hidden interactive-card luxury-shadow" data-aos="fade-up">
-                    <button @click="open[4] = !open[4]" class="w-full p-5 sm:p-8 text-left flex items-center justify-between focus:outline-none">
+                    <button type="button" class="w-full p-5 sm:p-8 cursor-default text-left flex items-center justify-between focus:outline-none">
                         <div class="flex items-center space-x-4 sm:space-x-6">
                             <span class="cat-badge-num font-heading text-xl sm:text-2xl text-luxury-blushDeep">01</span>
                             <div>
                                 <h3 class="ty-cat-name font-heading font-normal text-luxury-textDark"><span class="i18n" data-key="cat4_name"><span class="vi">Ngôi Sao &amp; Khách Mời Quốc Tế</span><span class="en">International Celebrities Host</span></span></h3>
                             </div>
                         </div>
-                        <span class="text-xl sm:text-2xl text-luxury-blushDeep transition-transform duration-300" :class="open[4] ? 'rotate-180' : ''">⌄</span>
+                        <span class="cat-toggle-icon text-xl sm:text-2xl text-luxury-blushDeep transition-transform duration-300" :class="open[4] ? 'rotate-180' : ''">⌄</span>
                     </button>
 
                     <div x-show="open[4]" x-collapse class="px-5 sm:px-8 pb-6 sm:pb-8 pt-2 border-t border-luxury-border/60">
@@ -1275,14 +1269,14 @@
 
                 <!-- 01. VOGUE & FASHION SHOW -->
                 <div data-cat="1" id="cat-panel-2" class="bg-white border border-luxury-border rounded-2xl overflow-hidden interactive-card luxury-shadow" data-aos="fade-up">
-                    <button @click="open[1] = !open[1]" class="w-full p-5 sm:p-8 text-left flex items-center justify-between focus:outline-none">
+                    <button type="button" class="w-full p-5 sm:p-8 cursor-default text-left flex items-center justify-between focus:outline-none">
                         <div class="flex items-center space-x-4 sm:space-x-6">
                             <span class="cat-badge-num font-heading text-xl sm:text-2xl text-luxury-blushDeep">02</span>
                             <div>
                                 <h3 class="ty-cat-name font-heading font-normal text-luxury-textDark"><span class="i18n" data-key="cat1_name"><span class="vi">Vogue &amp; Thời Trang</span><span class="en">Vogue &amp; Fashion Show</span></span></h3>
                             </div>
                         </div>
-                        <span class="text-xl sm:text-2xl text-luxury-blushDeep transition-transform duration-300" :class="open[1] ? 'rotate-180' : ''">⌄</span>
+                        <span class="cat-toggle-icon text-xl sm:text-2xl text-luxury-blushDeep transition-transform duration-300" :class="open[1] ? 'rotate-180' : ''">⌄</span>
                     </button>
 
                     <div x-show="open[1]" x-collapse class="px-5 sm:px-8 pb-6 sm:pb-8 pt-2 border-t border-luxury-border/60">
@@ -1312,14 +1306,14 @@
 
                 <!-- 02. COMMERCIAL & BRAND LAUNCH -->
                 <div data-cat="2" id="cat-panel-3" class="bg-white border border-luxury-border rounded-2xl overflow-hidden interactive-card luxury-shadow" data-aos="fade-up">
-                    <button @click="open[2] = !open[2]" class="w-full p-5 sm:p-8 text-left flex items-center justify-between focus:outline-none">
+                    <button type="button" class="w-full p-5 sm:p-8 cursor-default text-left flex items-center justify-between focus:outline-none">
                         <div class="flex items-center space-x-4 sm:space-x-6">
                             <span class="cat-badge-num font-heading text-xl sm:text-2xl text-luxury-blushDeep">03</span>
                             <div>
                                 <h3 class="ty-cat-name font-heading font-normal text-luxury-textDark"><span class="i18n" data-key="cat2_name"><span class="vi">Thương Mại &amp; Ra Mắt Thương Hiệu</span><span class="en">Commercial &amp; Brand Launch</span></span></h3>
                             </div>
                         </div>
-                        <span class="text-xl sm:text-2xl text-luxury-blushDeep transition-transform duration-300" :class="open[2] ? 'rotate-180' : ''">⌄</span>
+                        <span class="cat-toggle-icon text-xl sm:text-2xl text-luxury-blushDeep transition-transform duration-300" :class="open[2] ? 'rotate-180' : ''">⌄</span>
                     </button>
 
                     <div x-show="open[2]" x-collapse class="px-5 sm:px-8 pb-6 sm:pb-8 pt-2 border-t border-luxury-border/60">
@@ -1349,14 +1343,14 @@
 
                 <!-- 03. CORPORATE CONFERENCE -->
                 <div data-cat="3" id="cat-panel-4" class="bg-white border border-luxury-border rounded-2xl overflow-hidden interactive-card luxury-shadow" data-aos="fade-up">
-                    <button @click="open[3] = !open[3]" class="w-full p-5 sm:p-8 text-left flex items-center justify-between focus:outline-none">
+                    <button type="button" class="w-full p-5 sm:p-8 cursor-default text-left flex items-center justify-between focus:outline-none">
                         <div class="flex items-center space-x-4 sm:space-x-6">
                             <span class="cat-badge-num font-heading text-xl sm:text-2xl text-luxury-blushDeep">04</span>
                             <div>
                                 <h3 class="ty-cat-name font-heading font-normal text-luxury-textDark"><span class="i18n" data-key="cat3_name"><span class="vi">Hội Nghị Doanh Nghiệp</span><span class="en">Corporate Conference</span></span></h3>
                             </div>
                         </div>
-                        <span class="text-xl sm:text-2xl text-luxury-blushDeep transition-transform duration-300" :class="open[3] ? 'rotate-180' : ''">⌄</span>
+                        <span class="cat-toggle-icon text-xl sm:text-2xl text-luxury-blushDeep transition-transform duration-300" :class="open[3] ? 'rotate-180' : ''">⌄</span>
                     </button>
 
                     <div x-show="open[3]" x-collapse class="px-5 sm:px-8 pb-6 sm:pb-8 pt-2 border-t border-luxury-border/60">
@@ -1385,14 +1379,14 @@
 
                 <!-- 05. REAL ESTATE LUXURY EVENTS -->
                 <div data-cat="5" id="cat-panel-5" class="bg-white border border-luxury-border rounded-2xl overflow-hidden interactive-card luxury-shadow" data-aos="fade-up">
-                    <button @click="open[5] = !open[5]" class="w-full p-5 sm:p-8 text-left flex items-center justify-between focus:outline-none">
+                    <button type="button" class="w-full p-5 sm:p-8 cursor-default text-left flex items-center justify-between focus:outline-none">
                         <div class="flex items-center space-x-4 sm:space-x-6">
                             <span class="cat-badge-num font-heading text-xl sm:text-2xl text-luxury-blushDeep">05</span>
                             <div>
                                 <h3 class="ty-cat-name font-heading font-normal text-luxury-textDark"><span class="i18n" data-key="cat5_name"><span class="vi">Bất Động Sản Cao Cấp</span><span class="en">Real Estate Industry Events</span></span></h3>
                             </div>
                         </div>
-                        <span class="text-xl sm:text-2xl text-luxury-blushDeep transition-transform duration-300" :class="open[5] ? 'rotate-180' : ''">⌄</span>
+                        <span class="cat-toggle-icon text-xl sm:text-2xl text-luxury-blushDeep transition-transform duration-300" :class="open[5] ? 'rotate-180' : ''">⌄</span>
                     </button>
 
                     <div x-show="open[5]" x-collapse class="px-5 sm:px-8 pb-6 sm:pb-8 pt-2 border-t border-luxury-border/60">
@@ -1421,14 +1415,14 @@
 
                 <!-- 06. MOVIE & RED CARPET PREMIERE -->
                 <div data-cat="6" id="cat-panel-6" class="bg-white border border-luxury-border rounded-2xl overflow-hidden interactive-card luxury-shadow" data-aos="fade-up">
-                    <button @click="open[6] = !open[6]" class="w-full p-5 sm:p-8 text-left flex items-center justify-between focus:outline-none">
+                    <button type="button" class="w-full p-5 sm:p-8 cursor-default text-left flex items-center justify-between focus:outline-none">
                         <div class="flex items-center space-x-4 sm:space-x-6">
                             <span class="cat-badge-num font-heading text-xl sm:text-2xl text-luxury-blushDeep">06</span>
                             <div>
                                 <h3 class="ty-cat-name font-heading font-normal text-luxury-textDark"><span class="i18n" data-key="cat6_name"><span class="vi">Thảm Đỏ Điện Ảnh</span><span class="en">Movie Premiere &amp; Red Carpet</span></span></h3>
                             </div>
                         </div>
-                        <span class="text-xl sm:text-2xl text-luxury-blushDeep transition-transform duration-300" :class="open[6] ? 'rotate-180' : ''">⌄</span>
+                        <span class="cat-toggle-icon text-xl sm:text-2xl text-luxury-blushDeep transition-transform duration-300" :class="open[6] ? 'rotate-180' : ''">⌄</span>
                     </button>
 
                     <div x-show="open[6]" x-collapse class="px-5 sm:px-8 pb-6 sm:pb-8 pt-2 border-t border-luxury-border/60">
@@ -1458,14 +1452,14 @@
 
                 <!-- 07. GALA & AWARD CEREMONY -->
                 <div data-cat="7" id="cat-panel-7" class="bg-white border border-luxury-border rounded-2xl overflow-hidden interactive-card luxury-shadow" data-aos="fade-up">
-                    <button @click="open[7] = !open[7]" class="w-full p-5 sm:p-8 text-left flex items-center justify-between focus:outline-none">
+                    <button type="button" class="w-full p-5 sm:p-8 cursor-default text-left flex items-center justify-between focus:outline-none">
                         <div class="flex items-center space-x-4 sm:space-x-6">
                             <span class="cat-badge-num font-heading text-xl sm:text-2xl text-luxury-blushDeep">07</span>
                             <div>
                                 <h3 class="ty-cat-name font-heading font-normal text-luxury-textDark"><span class="i18n" data-key="cat7_name"><span class="vi">Gala &amp; Lễ Trao Giải</span><span class="en">Gala &amp; Award Ceremony</span></span></h3>
                             </div>
                         </div>
-                        <span class="text-xl sm:text-2xl text-luxury-blushDeep transition-transform duration-300" :class="open[7] ? 'rotate-180' : ''">⌄</span>
+                        <span class="cat-toggle-icon text-xl sm:text-2xl text-luxury-blushDeep transition-transform duration-300" :class="open[7] ? 'rotate-180' : ''">⌄</span>
                     </button>
 
                     <div x-show="open[7]" x-collapse class="px-5 sm:px-8 pb-6 sm:pb-8 pt-2 border-t border-luxury-border/60">
@@ -1498,14 +1492,14 @@
 
                 <!-- 08. ART & CULTURE EXHIBITION -->
                 <div data-cat="8" id="cat-panel-8" class="bg-white border border-luxury-border rounded-2xl overflow-hidden interactive-card luxury-shadow" data-aos="fade-up">
-                    <button @click="open[8] = !open[8]" class="w-full p-5 sm:p-8 text-left flex items-center justify-between focus:outline-none">
+                    <button type="button" class="w-full p-5 sm:p-8 cursor-default text-left flex items-center justify-between focus:outline-none">
                         <div class="flex items-center space-x-4 sm:space-x-6">
                             <span class="cat-badge-num font-heading text-xl sm:text-2xl text-luxury-blushDeep">08</span>
                             <div>
                                 <h3 class="ty-cat-name font-heading font-normal text-luxury-textDark"><span class="i18n" data-key="cat8_name"><span class="vi">Nghệ Thuật &amp; Triển Lãm</span><span class="en">Art &amp; Culture Exhibition</span></span></h3>
                             </div>
                         </div>
-                        <span class="text-xl sm:text-2xl text-luxury-blushDeep transition-transform duration-300" :class="open[8] ? 'rotate-180' : ''">⌄</span>
+                        <span class="cat-toggle-icon text-xl sm:text-2xl text-luxury-blushDeep transition-transform duration-300" :class="open[8] ? 'rotate-180' : ''">⌄</span>
                     </button>
 
                     <div x-show="open[8]" x-collapse class="px-5 sm:px-8 pb-6 sm:pb-8 pt-2 border-t border-luxury-border/60">
@@ -1548,7 +1542,7 @@
     </div>
 
     <!-- quick-view category navigation (desktop only) -->
-    <div class="quick-nav" id="quickNav">
+    <div class="quick-nav" id="quickNav" style="display:none !important">
         <button type="button" class="quick-nav-dot active" data-target="1" title="01"></button>
         <button type="button" class="quick-nav-dot" data-target="2" title="02"></button>
         <button type="button" class="quick-nav-dot" data-target="3" title="03"></button>
@@ -3147,6 +3141,7 @@
                     (data['cat'+catNum+'_more'] || []).forEach(src=>{ if(src) list.push(src); });
                     window.categoryImages[catNum] = list;
                 });
+                renderCategoryGalleries();
 
                 // featured showreel
                 if(data.featured_video_id){
@@ -3245,6 +3240,82 @@
             });
         }
 
+
+        // ---- PHOTO-FIRST: render every category photo inline as a lazy masonry grid ----
+        function galleryThumb(src){
+            // Drive images: ask for a smaller rendition for the grid; the lightbox keeps the full size
+            return /lh3\.googleusercontent\.com\/d\//.test(src) ? src.replace(/=w\d+$/, '=w640') : src;
+        }
+        function renderCategoryGalleries(){
+            const imgs = window.categoryImages || {};
+            document.querySelectorAll('#expertiseList [data-cat]').forEach(panel=>{
+                const cat = panel.getAttribute('data-cat');
+                const list = imgs[cat] || [];
+                let grid = panel.querySelector('.cat-gallery');
+                if(!grid){
+                    grid = document.createElement('div');
+                    grid.className = 'cat-gallery';
+                    const more = panel.querySelector('[data-view-more]');
+                    const anchor = more && more.previousElementSibling;
+                    if(!anchor) return;
+                    anchor.classList.add('cat-collage-legacy');
+                    anchor.parentNode.insertBefore(grid, anchor);
+                }
+                grid.innerHTML = '';
+                list.forEach((src, i)=>{
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'cat-gallery-item';
+                    b.setAttribute('aria-label', 'Xem ảnh ' + (i+1) + ' / ' + list.length);
+                    const im = document.createElement('img');
+                    im.loading = i < 4 ? 'eager' : 'lazy';
+                    im.decoding = 'async';
+                    im.alt = 'MC Thiên Ân dẫn sự kiện';
+                    im.onload = ()=> im.classList.add('is-loaded');
+                    im.onerror = ()=> b.remove();
+                    im.src = galleryThumb(src);
+                    b.appendChild(im);
+                    b.addEventListener('click', ()=> openGalleryLightbox(cat, i));
+                    grid.appendChild(b);
+                });
+                let count = panel.querySelector('.cat-gallery-count');
+                if(!count){
+                    count = document.createElement('p');
+                    count.className = 'cat-gallery-count mt-3';
+                    grid.parentNode.insertBefore(count, grid.nextSibling);
+                }
+                count.textContent = list.length ? list.length + ' ảnh · photos' : '';
+            });
+            // chip bar: one chip per category, in current display order
+            const chips = document.getElementById('catChips');
+            if(chips){
+                chips.innerHTML = '';
+                document.querySelectorAll('#expertiseList [data-cat]').forEach(panel=>{
+                    const name = panel.querySelector('h3 .i18n');
+                    const c = document.createElement('button');
+                    c.type = 'button'; c.className = 'cat-chip';
+                    c.innerHTML = name ? name.innerHTML : panel.getAttribute('data-cat');
+                    c.classList.add('i18n');
+                    c.addEventListener('click', ()=>{
+                        const y = panel.getBoundingClientRect().top + window.scrollY - 120;
+                        if(window.__lenis) window.__lenis.scrollTo(y); else window.scrollTo({top:y, behavior:'smooth'});
+                    });
+                    c._panel = panel;
+                    chips.appendChild(c);
+                });
+                const io = new IntersectionObserver(entries=>{
+                    entries.forEach(e=>{
+                        if(!e.isIntersecting) return;
+                        chips.querySelectorAll('.cat-chip').forEach(c=>{
+                            const on = c._panel === e.target;
+                            c.classList.toggle('active', on);
+                            if(on) c.scrollIntoView({block:'nearest', inline:'center'});
+                        });
+                    });
+                }, {rootMargin:'-40% 0px -55% 0px'});
+                chips.querySelectorAll('.cat-chip').forEach(c=> io.observe(c._panel));
+            }
+        }
         // ---- "Xem thêm ảnh" gallery lightbox: shows every photo for a category ----
         const galleryLightbox = document.getElementById('galleryLightbox');
         const galleryLightboxImg = document.getElementById('galleryLightboxImg');
@@ -3265,10 +3336,10 @@
             galleryIndex = (galleryIndex + delta + galleryList.length) % galleryList.length;
             showGalleryImage();
         }
-        function openGalleryLightbox(catNum){
+        function openGalleryLightbox(catNum, startIndex){
             galleryList = (window.categoryImages && window.categoryImages[catNum]) || [];
             if(!galleryList.length) return;
-            galleryIndex = 0;
+            galleryIndex = Math.min(startIndex || 0, galleryList.length - 1);
             showGalleryImage();
             galleryLightbox.classList.remove('hidden');
             galleryLightbox.classList.add('flex');
