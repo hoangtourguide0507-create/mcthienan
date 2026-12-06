@@ -44,7 +44,7 @@ Website 1 trang, dùng **Tailwind CSS (qua CDN)** + **Alpine.js** (menu di độ
 mc-thien-an-v2/
 ├── index.html         ← website chính
 ├── editor.html         ← trình chỉnh sửa nội dung
-├── content.json         ← toàn bộ nội dung + ảnh (base64) + video (ID Drive)
+├── content.json         ← toàn bộ nội dung + đường dẫn ảnh + video (ID Drive)
 ├── assets/
 │   └── video/            ← (tuỳ chọn, chưa dùng ở bản này)
 └── README.md
@@ -63,4 +63,4 @@ mc-thien-an-v2/
 
 ## Lưu ý về dung lượng ảnh
 
-Ảnh vẫn nhúng qua `content.json` (base64, tự nén trong `editor.html`) — với 30+ ảnh danh mục, 40 logo, 1 ảnh chân dung, 1 ảnh nền Hero, nếu điền đầy đủ và thấy trang tải chậm, báo lại để chuyển một phần sang cách lưu file thật (đã từng áp dụng ở site trước khi cần).
+Ảnh hiện được lưu thành file thật trong `assets/photos` và `assets/logos`; `content.json` chỉ giữ đường dẫn. Lưu ý: ảnh tải lên qua `editor.html` sẽ được nhúng base64 vào `content.json` và làm file này nặng lên — nên ưu tiên đặt ảnh vào `assets/` rồi ghi đường dẫn.
