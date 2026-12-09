@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nghe thử chương trình · MC Thiên Ân</title>
+<meta name="description" content="Kịch bản và nhạc dự kiến cho chương trình của bạn, do MC Thiên Ân chuẩn bị.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MC Thiên Ân">
+<meta property="og:title" content="Nghe thử chương trình · MC Thiên Ân">
+<meta property="og:description" content="Kịch bản và nhạc dự kiến cho chương trình của bạn. Bấm để xem và nghe thử.">
+<meta property="og:image" content="https://event.mcthienan.com/assets/og-share-1200x630.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+  /* Trang này chỉ là khung: nội dung nghe thử do máy chủ link chia sẻ của Sổ Cue trả về */
+  html, body { margin: 0; height: 100%; background: #FBEAEE; color: #241C1E;
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #frame { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; border: 0; background: #f6f4ef; opacity: 0; transition: opacity .25s; }
+  #frame.ready { opacity: 1; }
+  .msg { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; }
+  .msg h1 { font-size: 22px; margin: 0 0 6px; letter-spacing: .01em; }
+  .msg p { margin: 0; color: #6b5a5e; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #DB8199; margin: 0 auto 14px;
+    animation: pulse 1s ease-in-out infinite alternate; }
+  @keyframes pulse { to { opacity: .3; transform: scale(.8); } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+</style>
+</head>
+<body>
+<div class="msg" id="loading"><div><div class="dot"></div><h1>MC Thiên Ân</h1><p>Đang mở kịch bản và nhạc nghe thử…</p></div></div>
+<div class="msg" id="missing" hidden><div><h1>Link chưa đầy đủ</h1><p>Vui lòng mở đúng đường link được gửi cho bạn.</p></div></div>
+<script>
+(function () {
+  var SERVER = 'https://socue-share.hoangtourguide0507.workers.dev';
+  var q = location.search.replace(/^\?/, '');
+  var m = q.match(/(?:^|&)id=([a-z0-9]+)/);
+  var id = (m ? m[1] : q.split('&')[0]).replace(/[^a-z0-9]/g, '');
+  if (!id) { document.getElementById('loading').hidden = true; document.getElementById('missing').hidden = false; return; }
+  var f = document.createElement('iframe');
+  f.id = 'frame';
+  f.title = 'Kịch bản và nhạc nghe thử';
+  f.allow = 'autoplay; fullscreen';
+  f.referrerPolicy = 'no-referrer';
+  f.onload = function () { f.className = 'ready'; document.getElementById('loading').hidden = true; };
+  f.src = SERVER + '/s/' + id;
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
